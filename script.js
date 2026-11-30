@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initRoleRotator();
     initAnimatedCounters();
     initMagneticButtons();
+    initFigmaRedesign();
     try {
         localStorage.removeItem('baodi-view-mode');
         document.documentElement.removeAttribute('data-view-mode');
@@ -185,7 +186,7 @@ function initScrollReveal() {
 
     // General structural elements that glide into view
     const generalTargets = document.querySelectorAll(
-        '.section-header, .delegation-stage, .delegation-filmstrip-wrapper, .fb-carousel-container, .templates-hub-banner, .showcase-card, .founder-visual-card, .gallery-meta-panel, .fb-profile-banner, .site-footer'
+        '.section-header, .delegation-stage, .delegation-filmstrip-wrapper, .templates-hub-banner, .showcase-card, .founder-visual-card, .gallery-meta-panel, .fb-profile-banner, .site-footer'
     );
     generalTargets.forEach(el => {
         if (!el.classList.contains('reveal-on-scroll')) {
@@ -193,7 +194,7 @@ function initScrollReveal() {
         }
     });
 
-    const allRevealElements = document.querySelectorAll('.reveal-on-scroll');
+    const allRevealElements = Array.from(document.querySelectorAll('.reveal-on-scroll'));
     if (!('IntersectionObserver' in window)) {
         allRevealElements.forEach(el => el.classList.add('revealed'));
         return;
@@ -203,15 +204,30 @@ function initScrollReveal() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('revealed');
-                obs.unobserve(entry.target); // Stop tracking once revealed
+                obs.unobserve(entry.target);
             }
         });
     }, {
-        threshold: 0.08,
-        rootMargin: '0px 0px -40px 0px'
+        threshold: 0.01,
+        rootMargin: '0px 0px 80px 0px'
     });
 
     allRevealElements.forEach(el => observer.observe(el));
+
+    // Safety fallback sweep so fast jumps or tall sections never remain stuck blurred
+    function revealVisibleSweep() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        allRevealElements.forEach(el => {
+            if (el.classList.contains('revealed')) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= vh + 80) {
+                el.classList.add('revealed');
+                observer.unobserve(el);
+            }
+        });
+    }
+    revealVisibleSweep();
+    window.addEventListener('scroll', revealVisibleSweep, { passive: true });
 }
 
 /**
@@ -219,7 +235,7 @@ function initScrollReveal() {
  * Opens an iframe modal for instant template preview and device viewport simulation.
  */
 function initLivePreviewModal() {
-    const launchBtns = document.querySelectorAll('.card-action-btn');
+    const launchBtns = document.querySelectorAll('.card-action-btn, .tg-demo-launch');
     const modal = document.getElementById('preview-modal');
     const iframe = document.getElementById('preview-iframe');
     const iframeWrapper = document.getElementById('preview-iframe-wrapper');
@@ -240,7 +256,7 @@ function initLivePreviewModal() {
             
             const url = btn.getAttribute('href');
             const cardBody = btn.closest('.card-body');
-            const titleText = cardBody ? cardBody.querySelector('.card-title').textContent : 'Template Preview';
+            const titleText = btn.getAttribute('data-title') || (cardBody ? cardBody.querySelector('.card-title').textContent : 'Template Preview');
 
             // Show loader overlay and hide iframe during loading
             if (loader) loader.classList.add('show');
@@ -638,13 +654,6 @@ function initMobileBottomNav() {
                             (activeId === 'about-developer' && (target === 'hero-section' || target === 'about-developer'));
             link.classList.toggle('active', isMatch);
         });
-
-        // 4. Update Floating Scroll Down Indicator visibility
-        if (floatingScrollBtn) {
-            const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
-            const shouldHide = currentScrollY > 100;
-            floatingScrollBtn.classList.toggle('is-hidden', shouldHide);
-        }
     }
 
     // Throttled scroll listener using requestAnimationFrame for 60fps performance
@@ -1938,7 +1947,7 @@ function initAnimatedCounters() {
 function initMagneticButtons() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const magneticTargets = document.querySelectorAll(
-        '.primary-btn, .secondary-btn, .social-icon-btn, .palette-trigger-btn, .guide-nav-btn'
+        '.primary-btn, .secondary-btn, .social-icon-btn, .palette-trigger-btn, .guide-nav-btn, .tg-nav-cta, .tg-bar-btn, .tg-social-tile'
     );
 
     magneticTargets.forEach(btn => {
@@ -1973,6 +1982,173 @@ function initClickRipple() {
             wave.remove();
         });
     }, { passive: true });
+}
+
+/**
+ * 23. Tomasz Gajda Figma Portfolio Interactions
+ * Handles Navbar scroll transformation, Mobile dropdown, Portfolio filterbar,
+ * Lightbox delegations, L-border Contact form, and Footer Back-to-Top.
+ */
+function initFigmaRedesign() {
+    const header = document.getElementById('tg-header');
+    const navLinks = document.querySelectorAll('.tg-nav-link');
+    const trackedSections = ['about-me', 'skills', 'portfolio', 'facebook-feed', 'contact']
+        .map(id => ({ id, el: document.getElementById(id) }))
+        .filter(item => item.el);
+
+    // 1. Sticky Navbar Scroll Morph + Active Link Highlight
+    function updateHeaderOnScroll() {
+        if (header) {
+            header.classList.toggle('scrolled', window.scrollY > 55);
+        }
+
+        const triggerY = 140;
+        let currentId = '';
+        for (let i = trackedSections.length - 1; i >= 0; i--) {
+            const rect = trackedSections[i].el.getBoundingClientRect();
+            if (rect.top <= triggerY) {
+                currentId = trackedSections[i].id;
+                break;
+            }
+        }
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href') || '';
+            link.classList.toggle('active', currentId && href === `#${currentId}`);
+        });
+    }
+
+    if (header) {
+        updateHeaderOnScroll();
+        window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+    }
+
+    // 2. Mobile Dropdown Menu Toggle (Figma 6:32)
+    const mobileToggle = document.getElementById('tg-mobile-toggle');
+    const mobileDropdown = document.getElementById('tg-mobile-dropdown');
+    if (mobileToggle && mobileDropdown) {
+        function closeMobileMenu() {
+            mobileToggle.classList.remove('is-open');
+            mobileDropdown.classList.remove('is-open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        mobileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = mobileDropdown.classList.toggle('is-open');
+            mobileToggle.classList.toggle('is-open', isOpen);
+            mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        mobileDropdown.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#tg-mobile-dropdown') && !e.target.closest('#tg-mobile-toggle')) {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
+    }
+
+    // 3. Portfolio Filter Bar (ALL / DELEGATIONS / TEMPLATES) with Sliding Indicator
+    const filterBar = document.getElementById('tg-filter-bar');
+    const filterBtns = document.querySelectorAll('.tg-filter-btn');
+    const filterIndicator = document.getElementById('tg-filter-indicator');
+    const projectTiles = document.querySelectorAll('.tg-project-tile');
+
+    function moveFilterIndicator(activeBtn) {
+        if (!filterIndicator || !activeBtn) return;
+        filterIndicator.style.width = `${activeBtn.offsetWidth}px`;
+        filterIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    }
+
+    if (filterBar && filterBtns.length && projectTiles.length) {
+        const initialActive = filterBar.querySelector('.tg-filter-btn.active') || filterBtns[0];
+        moveFilterIndicator(initialActive);
+        window.addEventListener('resize', () => {
+            const currentActive = filterBar.querySelector('.tg-filter-btn.active');
+            if (currentActive) moveFilterIndicator(currentActive);
+        }, { passive: true });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter') || 'all';
+
+                filterBtns.forEach(b => {
+                    const isMatch = b === btn;
+                    b.classList.toggle('active', isMatch);
+                    b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                });
+                moveFilterIndicator(btn);
+
+                projectTiles.forEach(tile => {
+                    const category = tile.getAttribute('data-category');
+                    const show = filter === 'all' || category === filter;
+                    tile.classList.toggle('is-hidden', !show);
+                });
+            });
+        });
+    }
+
+    // 4. Portfolio Delegation Lightbox Triggers
+    const lightboxTriggers = document.querySelectorAll('.tg-lightbox-trigger');
+    lightboxTriggers.forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            const img = trigger.getAttribute('data-img');
+            const title = trigger.getAttribute('data-title');
+            const desc = trigger.getAttribute('data-desc');
+            const fbUrl = trigger.getAttribute('data-fb-url') || '#';
+            if (img && typeof window.openImageLightbox === 'function') {
+                window.openImageLightbox(img, title, desc, fbUrl);
+            }
+        });
+    });
+
+    // 5. L-Border Contact Form Submission & Zalo Handoff
+    const contactForm = document.getElementById('tg-contact-form');
+    const feedbackBox = document.getElementById('tg-form-feedback');
+    if (contactForm && feedbackBox) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('tg-name')?.value?.trim() || 'Guest';
+            const emailVal = document.getElementById('tg-email')?.value?.trim() || '';
+            const phoneVal = document.getElementById('tg-phone')?.value?.trim() || '';
+            const msgVal = document.getElementById('tg-message')?.value?.trim() || '';
+
+            const summaryText = `Hi Bao Duy, I am ${nameVal} (${emailVal}${phoneVal ? ', ' + phoneVal : ''}). ${msgVal}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(summaryText).catch(() => {});
+            }
+
+            feedbackBox.textContent = '';
+            const prefix = document.createTextNode('Thank you, ');
+            const strongName = document.createElement('strong');
+            strongName.textContent = nameVal;
+            const suffix = document.createTextNode('! Your message is ready and copied. ');
+            const zaloLink = document.createElement('a');
+            zaloLink.href = 'https://zalo.me/0979605867';
+            zaloLink.target = '_blank';
+            zaloLink.rel = 'noopener noreferrer';
+            zaloLink.style.cssText = 'color: #fff; text-decoration: underline; margin-left: 6px;';
+            zaloLink.textContent = 'Open Zalo (+84 979.605.867) →';
+            feedbackBox.append(prefix, strongName, suffix, zaloLink);
+            feedbackBox.classList.add('show');
+            contactForm.reset();
+        });
+    }
+
+    // 6. Footer Back to Top
+    const backToTopBtn = document.getElementById('tg-back-to-top');
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 }
 
 

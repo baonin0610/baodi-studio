@@ -3,1230 +3,886 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BaoDi Studio — AI Engineer & Personal Portfolio</title>
-    <meta name="description" content="Personal studio and portfolio of Nguyen Le Bao Duy — AI Engineer & Creative Developer showcasing intelligent systems, academic delegations, and bespoke web solutions.">
-    <!-- Google Fonts -->
+    <title>Nguyen Le Bao Duy — AI Engineer & Personal Portfolio | BaoDi Studio</title>
+    <meta name="description" content="Personal studio and portfolio of Nguyen Le Bao Duy — AI Engineer, Tech Lead at University of Danang (SDC), showcasing intelligent systems, academic delegations, and bespoke web solutions.">
+
+    <!-- Google Fonts matching Figma Typography (Raleway, Montserrat, Open Sans, Nunito) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Mr+De+Haviland&display=swap" rel="stylesheet">
-    <!-- Early DNS & TCP Connection Prefetch for Ultra-Fast Client Launch -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Nunito:wght@400;700&family=Open+Sans:wght@300;400;600&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Early DNS Prefetch for Live Template Launches -->
     <link rel="dns-prefetch" href="https://thuthao-tt.github.io">
     <link rel="dns-prefetch" href="https://tuonganhduong881.github.io">
     <link rel="dns-prefetch" href="https://ngocanh-u.github.io">
     <link rel="dns-prefetch" href="https://tramanh-official.github.io">
     <link rel="dns-prefetch" href="https://port-fl.github.io">
 
-    <link rel="preconnect" href="https://thuthao-tt.github.io" crossorigin>
-    <link rel="preconnect" href="https://tuonganhduong881.github.io" crossorigin>
-    <link rel="preconnect" href="https://ngocanh-u.github.io" crossorigin>
-    <link rel="preconnect" href="https://tramanh-official.github.io" crossorigin>
-    <link rel="preconnect" href="https://port-fl.github.io" crossorigin>
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=4.1">
-    <script>
-        (function() {
-            var theme = localStorage.getItem('baodi-theme') || 'obsidian';
-            document.documentElement.setAttribute('data-theme', theme);
-        })();
-    </script>
+    <!-- Base Styles (Modals, Lightbox, Carousel & Animations) + Figma Portfolio Theme -->
+    <link rel="stylesheet" href="style.css?v=5.1">
+    <link rel="stylesheet" href="figma-portfolio.css?v=5.1">
 </head>
-<body>
+<body class="tg-portfolio">
     <!-- Global Dynamic Top Scroll Progress Bar -->
     <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
 
-    <!-- Interactive AI Neural Constellation Canvas -->
+    <!-- Interactive AI Neural Constellation Canvas (Subtle over Dark Hero / Sections) -->
     <canvas id="neural-canvas" class="neural-canvas" aria-hidden="true"></canvas>
 
-    <!-- Ambient Background Light Glows -->
-    <div class="ambient-glow glow-1"></div>
-    <div class="ambient-glow glow-2"></div>
-    <div class="ambient-glow glow-3"></div>
+    <!-- Header / Navbar (Transparent over Diagonal Hero -> Sticky #0B0B0B on Scroll) -->
+    <header class="tg-header" id="tg-header">
+        <div class="tg-nav-inner">
+            <a href="#top" class="tg-logo-link" aria-label="BaoDi Studio Home">
+                <!-- Geometric Monogram Logo inspired by Figma TG mark, adapted to BD -->
+                <svg class="tg-logo-svg" viewBox="0 0 60 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 4H46L56 25L46 46H18L6 25L18 4Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
+                    <path d="M22 14H31C34.5 14 36.5 16 36.5 19C36.5 21.5 34.8 23.2 32.5 23.8C35.2 24.4 37.2 26.5 37.2 29.5C37.2 33 34.5 35.5 30.5 35.5H22V14Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+                    <path d="M22 24.2H31.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M40.5 14.5H44.5C48.5 14.5 51 18.2 51 24.8C51 31.4 48.5 35 44.5 35H40.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+            </a>
 
-    <!-- Custom Cursor -->
-    <div id="custom-cursor" class="custom-cursor">
-        <span class="cursor-text"></span>
-    </div>
+            <nav class="tg-nav-links" aria-label="Primary Navigation">
+                <a href="#about-me" class="tg-nav-link">About me</a>
+                <a href="#skills" class="tg-nav-link">Skills</a>
+                <a href="#portfolio" class="tg-nav-link">Portfolio</a>
+                <a href="#facebook-feed" class="tg-nav-link">Dispatches</a>
+                <a href="#contact" class="tg-nav-cta">CONTACT ME</a>
+            </nav>
 
-    <!-- Navigation -->
-    <header class="site-header">
-        <nav class="nav-container">
-            <a href="#" class="logo">BaoDi.<span>Studio</span></a>
-            <div class="nav-links">
-                <a href="#about-developer" class="nav-link active">About</a>
-                <a href="#delegation-gallery" class="nav-link">Delegations</a>
-                <a href="#facebook-feed" class="nav-link">Facebook Dispatches</a>
-                <a href="templates.html" class="nav-link">Client Projects & Visuals</a>
-                <a href="journal.html" class="nav-link">Journal</a>
-                <button class="guide-nav-btn" id="open-guide-btn" aria-label="Open User Guide">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                    </svg>
-                    <span>User Guide</span>
-                </button>
-                
-                <!-- Studio Theme Palette Switcher -->
-                <div class="theme-palette-wrapper" id="theme-palette-wrapper">
-                    <button class="palette-trigger-btn" id="palette-trigger-btn" aria-label="Choose Studio Theme" aria-expanded="false" title="Switch Theme Palette">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
-                            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
-                            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
-                            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
-                            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
-                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z"></path>
-                        </svg>
-                        <span class="palette-label">Theme</span>
-                    </button>
-                    <div class="palette-dropdown" id="palette-dropdown" role="menu">
-                        <button class="theme-option-btn" data-theme-val="obsidian" role="menuitem">
-                            <span class="theme-dot swatch-obsidian"></span>
-                            <span class="theme-name">Obsidian Gold</span>
-                        </button>
-                        <button class="theme-option-btn" data-theme-val="warm-editorial" role="menuitem">
-                            <span class="theme-dot swatch-warm"></span>
-                            <span class="theme-name">Warm Sand</span>
-                        </button>
-                        <button class="theme-option-btn" data-theme-val="cyber-slate" role="menuitem">
-                            <span class="theme-dot swatch-slate"></span>
-                            <span class="theme-name">Slate Navy</span>
-                        </button>
-                        <button class="theme-option-btn" data-theme-val="atelier-emerald" role="menuitem">
-                            <span class="theme-dot swatch-emerald"></span>
-                            <span class="theme-name">Emerald Atelier</span>
-                        </button>
-                    </div>
-                </div>
-
-                <a href="#about-developer" class="launch-nav-btn">About Developer</a>
-            </div>
-            <div class="nav-mobile-actions">
-                <button class="mobile-palette-btn" id="mobile-palette-btn" aria-label="Toggle Color Theme Palette" title="Change Theme Palette">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10"></path>
-                    </svg>
-                </button>
-                <button class="mobile-guide-btn" id="mobile-guide-btn" aria-label="User Guide">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                    </svg>
-                </button>
-                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                </button>
-            </div>
-        </nav>
+            <button type="button" class="tg-mobile-toggle" id="tg-mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                <span class="tg-hamburger-bar"></span>
+                <span class="tg-hamburger-bar"></span>
+                <span class="tg-hamburger-bar"></span>
+            </button>
+        </div>
     </header>
 
-    <!-- Mobile Navigation Drawer Overlay & Panel -->
-    <div id="mobile-drawer-overlay" class="mobile-drawer-overlay"></div>
-    <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
-        <div class="drawer-header">
-            <span class="drawer-logo">BaoDi.<span>Studio</span></span>
-            <button class="drawer-close-btn" id="close-drawer-btn" aria-label="Close Navigation Menu">&times;</button>
-        </div>
-        <div class="drawer-badge">
-            <span class="status-indicator-dot"></span>
-            <span>Nguyen Le Bao Duy • Studio Platform</span>
-        </div>
-        <div class="drawer-links">
-            <a href="#about-developer" class="drawer-link">
-                <span class="drawer-link-num">01</span>
-                <span class="drawer-link-text">About Developer</span>
-            </a>
-            <a href="#delegation-gallery" class="drawer-link">
-                <span class="drawer-link-num">02</span>
-                <span class="drawer-link-text">Delegation Visual Archives</span>
-            </a>
-            <a href="#facebook-feed" class="drawer-link">
-                <span class="drawer-link-num">03</span>
-                <span class="drawer-link-text">Facebook Dispatches</span>
-            </a>
-            <a href="templates.html" class="drawer-link">
-                <span class="drawer-link-num">04</span>
-                <span class="drawer-link-text">Client Projects & Visuals</span>
-            </a>
-            <a href="journal.html" class="drawer-link">
-                <span class="drawer-link-num">05</span>
-                <span class="drawer-link-text">Personal Journal</span>
-            </a>
-        </div>
+    <!-- Mobile Dropdown Menu (Figma 6:32) -->
+    <div class="tg-mobile-dropdown" id="tg-mobile-dropdown" aria-label="Mobile Navigation">
+        <a href="#about-me" class="tg-mobile-drop-link">About me</a>
+        <a href="#skills" class="tg-mobile-drop-link">Skills</a>
+        <a href="#portfolio" class="tg-mobile-drop-link">Portfolio</a>
+        <a href="#facebook-feed" class="tg-mobile-drop-link">Facebook Dispatches</a>
+        <a href="templates.html" class="tg-mobile-drop-link">11 Client Templates</a>
+        <a href="journal.html" class="tg-mobile-drop-link">Personal Journal</a>
+        <a href="#contact" class="tg-mobile-drop-cta">CONTACT ME</a>
+    </div>
 
-        <!-- Studio Color Theme Palette inside Drawer -->
-        <div class="drawer-theme-box">
-            <span class="drawer-theme-label">Theme Palette / Bảng màu</span>
-            <div class="drawer-theme-options">
-                <button class="drawer-theme-btn active" data-theme-val="obsidian">
-                    <span class="theme-dot swatch-obsidian"></span>
-                    <span class="theme-text">Obsidian</span>
-                </button>
-                <button class="drawer-theme-btn" data-theme-val="warm-editorial">
-                    <span class="theme-dot swatch-warm"></span>
-                    <span class="theme-text">Warm Sand</span>
-                </button>
-                <button class="drawer-theme-btn" data-theme-val="cyber-slate">
-                    <span class="theme-dot swatch-slate"></span>
-                    <span class="theme-text">Slate Navy</span>
-                </button>
-                <button class="drawer-theme-btn" data-theme-val="atelier-emerald">
-                    <span class="theme-dot swatch-emerald"></span>
-                    <span class="theme-text">Emerald</span>
-                </button>
-            </div>
-        </div>
+    <main id="top">
+        <!-- =================================================================
+             1. HERO SECTION — Asymmetric Diagonal Split (#D7D7D7 / #000000)
+             ================================================================= -->
+        <section class="tg-hero" id="hero">
+            <div class="tg-hero-diagonal-left" aria-hidden="true"></div>
 
-        <div class="drawer-footer-actions">
-            <button class="drawer-btn-guide" id="drawer-guide-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                </svg>
-                <span>Read User Guide</span>
-            </button>
-            <a href="https://zalo.me/0979605867" target="_blank" rel="noopener noreferrer" class="drawer-btn-zalo">
-                <span>Connect via Zalo (+84 979.605.867)</span>
-            </a>
-        </div>
-    </aside>
+            <div class="tg-hero-container">
+                <!-- Left Concrete Gray Column -->
+                <div class="tg-hero-left">
+                    <p class="tg-hero-greeting">Hi, I am</p>
+                    <h1 class="tg-hero-name">Nguyen Le Bao Duy</h1>
 
-    <main>
-        <!-- Personal Brand Hero Section -->
-        <section class="hero-section founder-hero-section" id="hero-section">
-            <div id="about-developer"></div>
-
-            <div class="hero-container founder-hero-container">
-                <div class="founder-hero-content">
-                    <div class="founder-badge load-reveal" style="--reveal-delay: 0.1s">
-                        <div class="ai-live-indicator">
-                            <span class="status-indicator-dot"></span>
-                            <div class="ai-waveform" title="Live Neural Telemetry">
-                                <span class="wave-bar"></span>
-                                <span class="wave-bar"></span>
-                                <span class="wave-bar"></span>
-                                <span class="wave-bar"></span>
-                            </div>
-                        </div>
-                        <span>AI Engineer & Tech Lead • University of Danang (SDC)</span>
-                    </div>
-                    <h1 class="founder-hero-name load-reveal" style="--reveal-delay: 0.2s">
-                        Nguyen Le <span class="accent-text">Bao Duy</span>
-                    </h1>
-                    <div class="founder-hero-title-sub load-reveal" style="--reveal-delay: 0.3s">
-                        <span class="role-intro">Specializing in</span>
+                    <div class="tg-hero-role-wrap">
                         <div class="role-rotator-wrapper" id="role-rotator">
-                            <span class="role-rotator-item active">AI Systems Architecture</span>
-                            <span class="role-rotator-item">Agentic Workflow Engineering</span>
-                            <span class="role-rotator-item">Applied Machine Learning</span>
-                            <span class="role-rotator-item">UD-SDC Technology Leadership</span>
-                            <span class="role-rotator-item">High-Performance Web Platforms</span>
-                        </div>
-                    </div>
-                    <p class="founder-hero-bio load-reveal" style="--reveal-delay: 0.4s">
-                        Welcome to my personal studio. I design and build production-grade AI agent systems, applied machine learning architectures, and high-performance digital interfaces. Alongside software development, I actively represent the <strong>University of Danang – Software Development Centre (UD-SDC)</strong> in international academic symposia and technology partnerships across Southeast Asia.
-                    </p>
-                    
-                    <div class="founder-credentials-grid load-reveal has-spotlight" style="--reveal-delay: 0.5s">
-                        <div class="cred-item">
-                            <div class="cred-stat-pill"><span class="counter-num" data-target="11">0</span>+ Production Systems</div>
-                            <span class="cred-label">Core Focus</span>
-                            <span class="cred-val">Applied AI, Agent Workflows & Full-Stack Systems</span>
-                        </div>
-                        <div class="cred-item">
-                            <div class="cred-stat-pill"><span class="counter-num" data-target="100">0</span>% Institutional Accord</div>
-                            <span class="cred-label">Academic Center</span>
-                            <span class="cred-val">University of Danang — Software Development Centre (SDC)</span>
-                        </div>
-                        <div class="cred-item">
-                            <div class="cred-stat-pill"><span class="counter-num" data-target="5">0</span> Partner Universities</div>
-                            <span class="cred-label">Key Engagements</span>
-                            <span class="cred-val">Philippine Bilateral Delegations 2026 (SLSU, LNU, VSU, BiPSU)</span>
-                        </div>
-                        <div class="cred-item">
-                            <div class="cred-stat-pill"><span class="counter-num" data-target="2026">2020</span> Active Term</div>
-                            <span class="cred-label">Status & Base</span>
-                            <span class="cred-val">Available for Advisory & Projects · Da Nang (GMT+7)</span>
+                            <span class="role-rotator-item active">AI Engineer / Systems Architect</span>
+                            <span class="role-rotator-item">Tech Lead • University of Danang (SDC)</span>
+                            <span class="role-rotator-item">Agentic Workflow Developer</span>
+                            <span class="role-rotator-item">Full-Stack Web &amp; UI Craftsman</span>
                         </div>
                     </div>
 
-                    <div class="founder-hero-actions load-reveal" style="--reveal-delay: 0.6s">
-                        <a href="https://zalo.me/0979605867" target="_blank" rel="noopener noreferrer" class="primary-btn zalo-btn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                            </svg>
-                            <span>Connect via Zalo (+84 979.605.867)</span>
-                        </a>
-                        <a href="#delegation-gallery" class="secondary-btn">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                <polyline points="21 15 16 10 5 21"></polyline>
-                            </svg>
-                            <span>Delegations ↓</span>
-                        </a>
-                        <a href="#facebook-feed" class="secondary-btn fb-quick-btn">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                            </svg>
-                            <span>Facebook Feed ↓</span>
-                        </a>
-                        <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn facebook-btn" aria-label="Facebook Profile">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    <!-- 3 Square Shadow Social Tiles (#C4C4C4 61x56px matching Figma 18:6-18:11) -->
+                    <div class="tg-hero-socials">
+                        <a href="#contact" class="tg-social-tile" aria-label="Contact or Email" title="Send a message">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
                             </svg>
                         </a>
-                        <a href="https://github.com/baonin0610" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub Profile">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <a href="https://github.com/baonin0610" target="_blank" rel="noopener noreferrer" class="tg-social-tile" aria-label="GitHub Profile" title="GitHub: baonin0610">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
                             </svg>
                         </a>
-                    </div>
-                </div>
-
-                <div class="founder-visual-card load-reveal" style="--reveal-delay: 0.3s">
-                    <div class="founder-portrait-card">
-                        <div class="portrait-image-wrapper">
-                            <img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy - AI Engineer & Founder" loading="eager" decoding="async">
-                        </div>
-                        <div class="portrait-caption-bar">
-                            <div class="portrait-status-dot"></div>
-                            <div class="portrait-caption-info">
-                                <span class="portrait-name">Nguyen Le Bao Duy</span>
-                                <span class="portrait-role">AI Engineer · Da Nang, Vietnam</span>
-                            </div>
-                            <span class="portrait-stamp">2026</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Dedicated Delegation Visual Archives & Animated Showcase Section -->
-        <section id="delegation-gallery" class="delegation-gallery-section">
-            <div class="section-header">
-                <div class="gallery-badge">
-                    <span class="status-indicator-dot"></span>
-                    <span>Diplomatic & Academic Visual Archives • 2026</span>
-                </div>
-                <h2 class="section-title">Official University Delegations & Global Engagements</h2>
-                <p class="section-sub">High-resolution photographic archives documenting bilateral dialogues, academic symposia, and MOU ceremonies between UD-SDC and Philippine state universities featuring Nguyen Le Bao Duy</p>
-            </div>
-
-            <div class="delegation-carousel-container" id="delegation-carousel-container">
-                <!-- Main Stage Viewport (100% Clean Image, No Text Overlays) -->
-                <div class="delegation-stage has-spotlight" id="delegation-stage">
-                    <!-- Slide 1: Southern Leyte State University (SLSU) -->
-                    <div class="delegation-slide active" data-index="0" data-img="assets/hero_bg_1_slsu.jpg" data-title="Southern Leyte State University (SLSU)" data-tag="Sogod, Southern Leyte • Bilateral Academic Session" data-desc="Official strategic engagement, curriculum alignment, and student mobility certification ceremony between SLSU leadership and the University of Danang – Software Development Centre (SDC)." data-fb-url="https://www.facebook.com/100084703295303/posts/1068173542682746/">
-                        <div class="slide-media-frame">
-                            <img src="assets/hero_bg_1_slsu.jpg" alt="Southern Leyte State University International Engagement" class="delegation-full-img" loading="eager">
-                        </div>
-                    </div>
-
-                    <!-- Slide 2: Leyte Normal University (LNU) -->
-                    <div class="delegation-slide" data-index="1" data-img="assets/hero_bg_2_lnu.jpg" data-title="Leyte Normal University (LNU)" data-tag="Tacloban City • Global Horizons 2026 Immersion" data-desc="International academic symposium on cross-border software development standards, connecting computer science students and developers with global industry pathways." data-fb-url="https://www.facebook.com/digits.org/posts/122140546875004529/">
-                        <div class="slide-media-frame">
-                            <img src="assets/hero_bg_2_lnu.jpg" alt="Leyte Normal University Global Horizons Immersion" class="delegation-full-img" loading="lazy">
-                        </div>
-                    </div>
-
-                    <!-- Slide 3: Biliran Province State University (BiPSU) -->
-                    <div class="delegation-slide" data-index="2" data-img="assets/hero_bg_3_bipsu.jpg" data-title="Biliran Province State University (BiPSU)" data-tag="Naval, Biliran • Technology Lecture Series" data-desc="Campus-wide keynote address at BiPSU Gymnasium covering modern software engineering architecture, web performance, and international student immersion in Vietnam." data-fb-url="https://www.facebook.com/bipsustcs/posts/1642928150963929/">
-                        <div class="slide-media-frame">
-                            <img src="assets/hero_bg_3_bipsu.jpg" alt="BiPSU Internationalization Technology Lecture Series" class="delegation-full-img" loading="lazy">
-                        </div>
-                    </div>
-
-                    <!-- Slide 4: Visayas State University (VSU) -->
-                    <div class="delegation-slide" data-index="3" data-img="assets/hero_bg_4_vsu.jpg" data-title="Visayas State University (VSU)" data-tag="Baybay City, Leyte • Historic MOU Signing Ceremony" data-desc="Formal Memorandum of Understanding (MOU) signing ceremony establishing an enduring international academic partnership and tech exchange between VSU and UD-SDC." data-fb-url="https://www.facebook.com/visayasstateu/posts/1536431978525794/">
-                        <div class="slide-media-frame">
-                            <img src="assets/hero_bg_4_vsu.jpg" alt="Visayas State University MOU Signing Ceremony" class="delegation-full-img" loading="lazy">
-                        </div>
-                    </div>
-
-                    <!-- Slide 5: SLSU Executive Boardroom -->
-                    <div class="delegation-slide" data-index="4" data-img="assets/hero_bg_5_boardroom.jpg" data-title="SLSU Executive Boardroom Strategic Session" data-tag="Southern Leyte • Executive Leadership Summit" data-desc="High-level strategic dialogue in the university boardroom with SLSU vice presidents, academic directors, and deans to plan bilateral software internship programs." data-fb-url="https://www.facebook.com/100084703295303/posts/1068173542682746/">
-                        <div class="slide-media-frame">
-                            <img src="assets/hero_bg_5_boardroom.jpg" alt="SLSU Executive Boardroom Strategic Session" class="delegation-full-img" loading="lazy">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Separate Editorial Details Panel (Outside of Photo) -->
-                <div class="delegation-info-panel" id="delegation-info-panel">
-                    <div class="info-panel-top">
-                        <div class="info-panel-tag-group">
-                            <span class="slide-pin">📍</span>
-                            <span class="slide-tag-text" id="delegation-info-tag">Sogod, Southern Leyte • Bilateral Academic Session</span>
-                        </div>
-                        <div class="info-panel-nav">
-                            <span class="delegation-counter" id="delegation-counter">01 / 05</span>
-                            <div class="delegation-arrows">
-                                <button type="button" class="delegation-arrow-btn prev-arrow" id="delegation-prev-btn" aria-label="Previous delegation photo">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                                </button>
-                                <button type="button" class="delegation-arrow-btn next-arrow" id="delegation-next-btn" aria-label="Next delegation photo">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="info-panel-body">
-                        <h3 class="info-panel-heading" id="delegation-info-heading">Southern Leyte State University (SLSU)</h3>
-                        <p class="info-panel-desc" id="delegation-info-desc">Official strategic engagement, curriculum alignment, and student mobility certification ceremony between SLSU leadership and the University of Danang – Software Development Centre (SDC).</p>
-                    </div>
-
-                    <div class="info-panel-actions">
-                        <button type="button" class="slide-lightbox-btn" id="delegation-zoom-btn" aria-label="View photo high resolution">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                            <span>View Fullscreen (2048px)</span>
-                        </button>
-                        <a href="https://www.facebook.com/100084703295303/posts/1068173542682746/" target="_blank" rel="noopener noreferrer" class="slide-fb-btn" id="delegation-fb-link">
-                            <span>Facebook Dispatch ↗</span>
+                        <a href="https://zalo.me/0979605867" target="_blank" rel="noopener noreferrer" class="tg-social-tile" aria-label="Zalo Direct Chat" title="Zalo (+84 979.605.867)">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
                         </a>
                     </div>
                 </div>
 
-                <!-- Carousel Controls & Thumbnail Strip -->
-                <div class="delegation-nav-bar">
+                <!-- Right Black Side: Portrait Stage -->
+                <div class="tg-hero-right">
+                    <div class="tg-portrait-stage">
+                        <div class="tg-portrait-ring" aria-hidden="true"></div>
+                        <div class="tg-portrait-frame">
+                            <img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy — AI Engineer & Founder of BaoDi Studio" loading="eager">
+                        </div>
+                    </div>
+                    <p class="tg-portrait-caption">AI Engineer · University of Danang (SDC) · Da Nang, Vietnam</p>
+                </div>
+            </div>
 
-                    <!-- 5 Clickable Thumbnails with Progress Bars -->
-                    <div class="delegation-thumbs" id="delegation-thumbs">
-                        <button type="button" class="delegation-thumb active" data-index="0" aria-label="Jump to slide 1: SLSU">
-                            <img src="assets/hero_bg_1_slsu.jpg" alt="SLSU Thumbnail">
-                            <div class="thumb-meta">
-                                <span class="thumb-title">SLSU Meeting</span>
-                                <span class="thumb-place">Sogod</span>
+            <!-- Mobile Angled Overlay (Figma 43:44) -->
+            <div class="tg-mobile-hero-overlay">
+                <div class="tg-mobile-hero-text">
+                    <p class="m-hi">Hi, I am</p>
+                    <h2 class="m-name">Nguyen Le Bao Duy</h2>
+                    <p class="m-role">AI Engineer / Tech Lead • UD–SDC</p>
+                </div>
+                <div class="tg-mobile-hero-socials">
+                    <a href="#contact" aria-label="Contact">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/baonin0610" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="https://zalo.me/0979605867" target="_blank" rel="noopener noreferrer" aria-label="Zalo">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. DARK FEATURE BAND (#1D1D1D, matching ITberries 1:30)
+             ================================================================= -->
+        <section class="tg-feature-band" aria-label="University of Danang SDC Mission">
+            <div class="tg-feature-watermark" aria-hidden="true">
+                <span>SDC</span>
+            </div>
+            <div class="tg-feature-inner">
+                <div class="tg-feature-content reveal-on-scroll">
+                    <h2 class="tg-feature-title">UD–SDC &amp; GLOBAL AI</h2>
+                    <p class="tg-feature-desc">
+                        Welcome to BaoDi Studio. Alongside engineering autonomous AI agent systems and bespoke web platforms, I serve with the <strong>University of Danang – Software Development Centre (UD–SDC)</strong>, driving cross-border academic alliances, curriculum modernization, and technology immersion programs across Southeast Asia — including strategic bilateral delegations with SLSU, LNU, BiPSU, VSU, and WLC in the Philippines.
+                    </p>
+                    <a href="#facebook-feed" class="tg-bar-btn light">READ MORE</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. ABOUT ME, SERVICES & SKILLS (Light Radial Canvas matching 1:44)
+             ================================================================= -->
+        <section class="tg-light-canvas" id="about-me">
+            <div class="tg-container">
+                <div class="tg-boxed-header reveal-on-scroll">
+                    <h2>ABOUT ME</h2>
+                </div>
+
+                <p class="tg-about-bio reveal-on-scroll">
+                    My name is <strong>Nguyen Le Bao Duy</strong>, an AI Engineer, Tech Lead, and founder of <strong>BaoDi Studio</strong> based in Da Nang, Vietnam. I architect production-ready machine learning workflows, agentic automation pipelines, and high-precision digital interfaces. Having shipped 11+ curated portfolio systems and represented UD–SDC in international symposia, I bridge deep systems engineering with refined design craft.
+                </p>
+
+                <div class="tg-about-actions reveal-on-scroll">
+                    <a href="#portfolio" class="tg-bar-btn dark">EXPLORE</a>
+                    <button type="button" class="tg-bar-btn dark" id="open-guide-btn">USER GUIDE</button>
+                    <a href="templates.html" class="tg-bar-btn dark">11 TEMPLATES</a>
+                </div>
+
+                <img src="assets/figma/separator-black.png" alt="" class="tg-separator reveal-on-scroll">
+
+                <!-- 3-Service Staggered Layout (Design / Development / Advisory) -->
+                <div class="tg-services-grid">
+                    <article class="tg-service-card reveal-on-scroll" style="--stagger-index: 0;">
+                        <svg class="tg-service-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                            <path d="M2 2l7.586 7.586"></path>
+                            <circle cx="11" cy="11" r="2"></circle>
+                        </svg>
+                        <h3 class="tg-service-title">DESIGN</h3>
+                        <p class="tg-service-desc">
+                            I craft bespoke web interfaces and design systems tailored to your personal or brand identity — translating Figma architectures into responsive, motion-rich digital experiences from scratch.
+                        </p>
+                    </article>
+
+                    <article class="tg-service-card reveal-on-scroll" style="--stagger-index: 1;">
+                        <svg class="tg-service-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                            <line x1="14" y1="4" x2="10" y2="20"></line>
+                        </svg>
+                        <h3 class="tg-service-title">DEVELOPMENT</h3>
+                        <p class="tg-service-desc">
+                            From autonomous AI agent workflows and LLM integrations to full-stack web platforms, I engineer fast, accessible, production-grade code built for reliability and scale.
+                        </p>
+                    </article>
+
+                    <article class="tg-service-card centered reveal-on-scroll" style="--stagger-index: 2;">
+                        <svg class="tg-service-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        <h3 class="tg-service-title">MAINTENANCE &amp; AI OPS</h3>
+                        <p class="tg-service-desc">
+                            Continuous optimization, zero-cost lifetime cloud deployment, custom domain setup, and new intelligent feature integrations whenever your studio or organization grows.
+                        </p>
+                    </article>
+                </div>
+
+                <img src="assets/figma/separator-black.png" alt="" class="tg-separator reveal-on-scroll">
+
+                <!-- SKILLS SECTION (1:899) -->
+                <div id="skills" style="scroll-margin-top: 90px;"></div>
+                <div class="tg-boxed-header reveal-on-scroll">
+                    <h2>SKILLS</h2>
+                </div>
+
+                <div class="tg-skills-wrapper">
+                    <!-- USING NOW -->
+                    <div class="tg-skill-group">
+                        <h3 class="tg-skill-group-title reveal-on-scroll">USING NOW:</h3>
+                        <div class="tg-skill-grid">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 0;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-html5.svg" alt="HTML5"></div>
+                                <span class="tg-skill-label">HTML5</span>
                             </div>
-                            <div class="thumb-progress"><span class="thumb-bar"></span></div>
-                        </button>
-                        <button type="button" class="delegation-thumb" data-index="1" aria-label="Jump to slide 2: LNU">
-                            <img src="assets/hero_bg_2_lnu.jpg" alt="LNU Thumbnail">
-                            <div class="thumb-meta">
-                                <span class="thumb-title">LNU Symposium</span>
-                                <span class="thumb-place">Tacloban</span>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 1;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-css3.svg" alt="CSS3"></div>
+                                <span class="tg-skill-label">CSS3</span>
                             </div>
-                            <div class="thumb-progress"><span class="thumb-bar"></span></div>
-                        </button>
-                        <button type="button" class="delegation-thumb" data-index="2" aria-label="Jump to slide 3: BiPSU">
-                            <img src="assets/hero_bg_3_bipsu.jpg" alt="BiPSU Thumbnail">
-                            <div class="thumb-meta">
-                                <span class="thumb-title">BiPSU Keynote</span>
-                                <span class="thumb-place">Naval</span>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 2;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-sass.svg" alt="SASS"></div>
+                                <span class="tg-skill-label">SASS</span>
                             </div>
-                            <div class="thumb-progress"><span class="thumb-bar"></span></div>
-                        </button>
-                        <button type="button" class="delegation-thumb" data-index="3" aria-label="Jump to slide 4: VSU">
-                            <img src="assets/hero_bg_4_vsu.jpg" alt="VSU Thumbnail">
-                            <div class="thumb-meta">
-                                <span class="thumb-title">VSU MOU</span>
-                                <span class="thumb-place">Baybay</span>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 3;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-js.svg" alt="JavaScript"></div>
+                                <span class="tg-skill-label">JAVASCRIPT</span>
                             </div>
-                            <div class="thumb-progress"><span class="thumb-bar"></span></div>
-                        </button>
-                        <button type="button" class="delegation-thumb" data-index="4" aria-label="Jump to slide 5: Boardroom">
-                            <img src="assets/hero_bg_5_boardroom.jpg" alt="Boardroom Thumbnail">
-                            <div class="thumb-meta">
-                                <span class="thumb-title">Boardroom Summit</span>
-                                <span class="thumb-place">SLSU</span>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 4;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-react.svg" alt="React"></div>
+                                <span class="tg-skill-label">REACT</span>
                             </div>
-                            <div class="thumb-progress"><span class="thumb-bar"></span></div>
-                        </button>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 5;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-bootstrap.svg" alt="Bootstrap"></div>
+                                <span class="tg-skill-label">BOOTSTRAP</span>
+                            </div>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 6;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-git.png" alt="Git"></div>
+                                <span class="tg-skill-label">GIT</span>
+                            </div>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 7;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-figma.svg" alt="Figma"></div>
+                                <span class="tg-skill-label">FIGMA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BACKEND & AI STACK -->
+                    <div class="tg-skill-group">
+                        <h3 class="tg-skill-group-title reveal-on-scroll">BACKEND &amp; DATA:</h3>
+                        <div class="tg-skill-grid">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 0;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-node.svg" alt="Node.js"></div>
+                                <span class="tg-skill-label">NODEJS</span>
+                            </div>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 1;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-mysql.svg" alt="MySQL"></div>
+                                <span class="tg-skill-label">MySQL</span>
+                            </div>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 2;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-mongo.svg" alt="MongoDB"></div>
+                                <span class="tg-skill-label">MONGODB</span>
+                            </div>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 3;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-ts.svg" alt="TypeScript"></div>
+                                <span class="tg-skill-label">TYPESCRIPT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OTHER SKILLS -->
+                    <div class="tg-skill-group">
+                        <h3 class="tg-skill-group-title reveal-on-scroll">OTHER SKILLS:</h3>
+                        <div class="tg-skill-grid">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 0;">
+                                <div class="tg-skill-icon-box rounded-flag"><img src="assets/figma/skill-en.png" alt="English"></div>
+                                <span class="tg-skill-label">ENGLISH C1/C2</span>
+                            </div>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 1;">
+                                <div class="tg-skill-icon-box">
+                                    <!-- Crisp Python / AI Logo SVG -->
+                                    <svg viewBox="0 0 110 110" width="90" height="90" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M54.5 10C31.5 10 33 20 33 20v10.5h22v3.5H24S10 32.5 10 54.5s12 21.5 12 21.5h7v-10.5s-.4-12 11.8-12h20.4s11.4.2 11.4-11V21.2S74.3 10 54.5 10zm-11.2 6.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill="#3776AB"/>
+                                        <path d="M55.5 100c23 0 21.5-10 21.5-10V79.5H55V76h31s14 1.5 14-20.5-12-21.5-12-21.5h-7v10.5s.4 12-11.8 12H48.8s-11.4-.2-11.4 11v21.3S35.7 100 55.5 100zm11.2-6.5a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" fill="#FFD43B"/>
+                                    </svg>
+                                </div>
+                                <span class="tg-skill-label">PYTHON / AI</span>
+                            </div>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 2;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-cpp.png" alt="C++"></div>
+                                <span class="tg-skill-label">C++</span>
+                            </div>
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 3;">
+                                <div class="tg-skill-icon-box"><img src="assets/figma/skill-c.png" alt="C"></div>
+                                <span class="tg-skill-label">C</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-
-
-        <!-- Facebook Feed & Social Dispatch Section -->
-        <section id="facebook-feed" class="facebook-feed-section">
-            <div class="section-header">
-                <div class="fb-section-badge">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
-                    <span>Official Dispatches • International Academic Partnerships</span>
+        <!-- =================================================================
+             4. PORTFOLIO SECTION (#1A1A1A + Banner + Filterbar + 3-Col Edge Grid)
+             ================================================================= -->
+        <section class="tg-portfolio-section" id="portfolio">
+            <!-- Photo Header Banner (321px) -->
+            <div class="tg-portfolio-banner">
+                <img src="assets/figma/portfolio-banner.jpg" alt="Portfolio Header Landscape" class="tg-portfolio-banner-img">
+                <div class="tg-portfolio-banner-scrim"></div>
+                <div class="tg-boxed-header reveal-on-scroll">
+                    <h2>PORTFOLIO</h2>
                 </div>
-                <h2 class="section-title">Live Facebook Posts & Global Milestones</h2>
-                <p class="section-sub">Cross-border delegations, university partnerships, and technology immersion programs across the Philippines & Vietnam featuring Nguyen Le Bao Duy (University of Da Nang — SDC)</p>
-                <div class="fb-profile-banner">
-                    <div class="fb-profile-info">
-                        <div class="fb-avatar-ring">
-                            <img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-profile-avatar">
-                        </div>
-                        <div class="fb-profile-text">
-                            <div class="fb-profile-name-row">
-                                <span class="fb-profile-name">Nguyen Le Bao Duy</span>
-                                <svg class="fb-verified-icon" width="16" height="16" viewBox="0 0 24 24" fill="#1877F2">
-                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                </svg>
-                            </div>
-                            <span class="fb-profile-handle">AI Engineer & Tech Lead • University of Danang SDC Representative</span>
+            </div>
+
+            <!-- Interactive Filter Bar (ALL / DELEGATIONS / TEMPLATES) -->
+            <div class="tg-filter-bar-wrap">
+                <div class="tg-filter-bar" id="tg-filter-bar" role="tablist" aria-label="Filter Portfolio Items">
+                    <button type="button" class="tg-filter-btn active" data-filter="all" role="tab" aria-selected="true">ALL</button>
+                    <button type="button" class="tg-filter-btn" data-filter="delegations" role="tab" aria-selected="false">DELEGATIONS</button>
+                    <button type="button" class="tg-filter-btn" data-filter="templates" role="tab" aria-selected="false">TEMPLATES</button>
+                    <div class="tg-filter-indicator" id="tg-filter-indicator"></div>
+                </div>
+            </div>
+
+            <!-- Full-Bleed 3-Column Dark Project & Delegation Grid (matching Figma 1:902) -->
+            <div class="tg-projects-grid" id="tg-projects-grid">
+                <!-- Tile 1: SLSU Bilateral Session -->
+                <article class="tg-project-tile" data-category="delegations">
+                    <img src="assets/hero_bg_1_slsu.jpg" alt="Southern Leyte State University Delegation" loading="lazy">
+                    <div class="tg-project-overlay">
+                        <span class="tg-project-tag">ud-sdc delegation • sogod</span>
+                        <h3 class="tg-project-title">SLSU Summit.</h3>
+                        <p class="tg-project-desc">Bilateral academic dialogue &amp; student mobility certification with Southern Leyte State University.</p>
+                        <div class="tg-project-actions">
+                            <button type="button" class="tg-bar-btn light tg-lightbox-trigger"
+                                data-img="assets/hero_bg_1_slsu.jpg"
+                                data-title="Southern Leyte State University (SLSU)"
+                                data-desc="Official strategic engagement, curriculum alignment, and student mobility certification ceremony between SLSU leadership and UD-SDC."
+                                data-fb-url="https://www.facebook.com/100084703295303/posts/1068173542682746/">DEMO</button>
+                            <a href="https://southernleytestateu.edu.ph/index.php/en/menu-page-home/4450-slsu-advances-international-partnerships-in-academic-research-innovation-publication-and-extension-programs" target="_blank" rel="noopener noreferrer" class="tg-bar-btn light">MORE</a>
                         </div>
                     </div>
-                    <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="fb-follow-btn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                </article>
+
+                <!-- Tile 2 (Featured Center Showcase like eatsome.): BaoDi Architect Studio -->
+                <article class="tg-project-tile is-featured" data-category="templates">
+                    <img src="assets/preview_architect.jpg" alt="BaoDi Architect Portfolio Template" loading="lazy">
+                    <div class="tg-project-overlay">
+                        <span class="tg-project-tag">coded, designed • studio</span>
+                        <h3 class="tg-project-title">architect.</h3>
+                        <p class="tg-project-desc">Minimalist architectural portfolio system built for BaoDi Design Factory &amp; creative directors.</p>
+                        <div class="tg-project-actions">
+                            <a href="templates/architect/index.html" class="tg-bar-btn light tg-demo-launch" data-title="Architect Minimalist Studio">DEMO</a>
+                            <a href="templates.html" class="tg-bar-btn light">MORE</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tile 3: VSU Historic MOU -->
+                <article class="tg-project-tile" data-category="delegations">
+                    <img src="assets/hero_bg_4_vsu.jpg" alt="Visayas State University MOU Signing Ceremony" loading="lazy">
+                    <div class="tg-project-overlay">
+                        <span class="tg-project-tag">ud-sdc mou • baybay city</span>
+                        <h3 class="tg-project-title">VSU Accord.</h3>
+                        <p class="tg-project-desc">Historic MOU signing establishing collaborative AI research and tech exchange between VSU and UD-SDC.</p>
+                        <div class="tg-project-actions">
+                            <button type="button" class="tg-bar-btn light tg-lightbox-trigger"
+                                data-img="assets/hero_bg_4_vsu.jpg"
+                                data-title="Visayas State University (VSU) — Strategic MOU"
+                                data-desc="Formal Memorandum of Understanding signing ceremony bridging Vietnamese and Philippine software engineering programs."
+                                data-fb-url="https://www.facebook.com/visayasstateu/posts/1536431978525794/">DEMO</button>
+                            <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="tg-bar-btn light">MORE</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tile 4: Motion Interactive Template -->
+                <article class="tg-project-tile" data-category="templates">
+                    <img src="assets/preview_motion.jpg" alt="Motion Kinetic Web Demo" loading="lazy">
+                    <div class="tg-project-overlay">
+                        <span class="tg-project-tag">coded, animated • webgl/css</span>
+                        <h3 class="tg-project-title">motion lab.</h3>
+                        <p class="tg-project-desc">High-frame-rate kinetic typography and visual storytelling template from the 11-demo hub.</p>
+                        <div class="tg-project-actions">
+                            <a href="templates/motion/index.html" class="tg-bar-btn light tg-demo-launch" data-title="Motion Kinetic Lab">DEMO</a>
+                            <a href="templates.html" class="tg-bar-btn light">MORE</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tile 5: LNU Global Horizons 2026 -->
+                <article class="tg-project-tile" data-category="delegations">
+                    <img src="assets/hero_bg_2_lnu.jpg" alt="Leyte Normal University Global Horizons 2026" loading="lazy">
+                    <div class="tg-project-overlay">
+                        <span class="tg-project-tag">symposium • tacloban</span>
+                        <h3 class="tg-project-title">LNU Horizons.</h3>
+                        <p class="tg-project-desc">Global Horizons 2026 symposium connecting CS students with cross-border software engineering paths.</p>
+                        <div class="tg-project-actions">
+                            <button type="button" class="tg-bar-btn light tg-lightbox-trigger"
+                                data-img="assets/hero_bg_2_lnu.jpg"
+                                data-title="Leyte Normal University (LNU) — Global Horizons 2026"
+                                data-desc="International academic exchange featuring Dr. Nguyen Ha Huy Cuong and Mr. Nguyen Le Bao Duy."
+                                data-fb-url="https://www.facebook.com/digits.org/posts/122140546875004529/">DEMO</button>
+                            <a href="https://www.facebook.com/digits.org/posts/122140546875004529/" target="_blank" rel="noopener noreferrer" class="tg-bar-btn light">MORE</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tile 6: BiPSU Keynote / Developer Hub -->
+                <article class="tg-project-tile" data-category="delegations">
+                    <img src="assets/hero_bg_3_bipsu.jpg" alt="Biliran Province State University Technology Lecture" loading="lazy">
+                    <div class="tg-project-overlay">
+                        <span class="tg-project-tag">keynote • naval, biliran</span>
+                        <h3 class="tg-project-title">BiPSU Tech.</h3>
+                        <p class="tg-project-desc">Campus-wide technology lecture on modern software architecture and international immersion.</p>
+                        <div class="tg-project-actions">
+                            <button type="button" class="tg-bar-btn light tg-lightbox-trigger"
+                                data-img="assets/hero_bg_3_bipsu.jpg"
+                                data-title="Biliran Province State University (BiPSU)"
+                                data-desc="Keynote session at BiPSU School of Technology & Computer Studies on AI & modern web systems."
+                                data-fb-url="https://www.facebook.com/bipsustcs/posts/1642928150963929/">DEMO</button>
+                            <a href="https://www.facebook.com/bipsustcs/posts/1642928150963929/" target="_blank" rel="noopener noreferrer" class="tg-bar-btn light">MORE</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tile 7 (Shown on Templates or All if expanded): Developer Terminal -->
+                <article class="tg-project-tile" data-category="templates">
+                    <img src="assets/preview_developer.jpg" alt="Developer Terminal Portfolio Demo" loading="lazy">
+                    <div class="tg-project-overlay">
+                        <span class="tg-project-tag">coded, designed • dark ui</span>
+                        <h3 class="tg-project-title">dev core.</h3>
+                        <p class="tg-project-desc">High-contrast developer portfolio layout engineered for software &amp; AI specialists.</p>
+                        <div class="tg-project-actions">
+                            <a href="templates/developer/index.html" class="tg-bar-btn light tg-demo-launch" data-title="Developer Core Template">DEMO</a>
+                            <a href="templates.html" class="tg-bar-btn light">MORE</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tile 8: Director Creative Showcase -->
+                <article class="tg-project-tile" data-category="templates">
+                    <img src="assets/preview_director.jpg" alt="Creative Director Showcase Demo" loading="lazy">
+                    <div class="tg-project-overlay">
+                        <span class="tg-project-tag">designed, curated • editorial</span>
+                        <h3 class="tg-project-title">director.</h3>
+                        <p class="tg-project-desc">Cinematic full-bleed showcase template crafted for visual directors and studios.</p>
+                        <div class="tg-project-actions">
+                            <a href="templates/director/index.html" class="tg-bar-btn light tg-demo-launch" data-title="Creative Director Showcase">DEMO</a>
+                            <a href="templates.html" class="tg-bar-btn light">MORE</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tile 9: SLSU Executive Boardroom -->
+                <article class="tg-project-tile" data-category="delegations">
+                    <img src="assets/hero_bg_5_boardroom.jpg" alt="SLSU Executive Boardroom Session" loading="lazy">
+                    <div class="tg-project-overlay">
+                        <span class="tg-project-tag">executive summit • slsu</span>
+                        <h3 class="tg-project-title">Boardroom.</h3>
+                        <p class="tg-project-desc">Strategic planning with SLSU academic directors for bilateral software internship programs.</p>
+                        <div class="tg-project-actions">
+                            <button type="button" class="tg-bar-btn light tg-lightbox-trigger"
+                                data-img="assets/hero_bg_5_boardroom.jpg"
+                                data-title="SLSU Executive Boardroom Strategic Session"
+                                data-desc="Executive dialogue with SLSU vice presidents and deans on collaborative AI & software innovation."
+                                data-fb-url="https://www.facebook.com/100084703295303/posts/1068173542682746/">DEMO</button>
+                            <a href="#facebook-feed" class="tg-bar-btn light">MORE</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="tg-portfolio-footer">
+                <p class="tg-portfolio-more-text">And many more to come!</p>
+                <div class="tg-portfolio-hub-links">
+                    <a href="templates.html" class="tg-bar-btn light">ALL 11 CLIENT TEMPLATES →</a>
+                    <a href="journal.html" class="tg-bar-btn light">PERSONAL JOURNAL →</a>
+                </div>
+            </div>
+
+            <!-- Official Facebook Dispatches Carousel (Styled Seamlessly inside Dark Portfolio Band) -->
+            <div id="facebook-feed" class="tg-dispatches-band">
+                <div class="section-header">
+                    <div class="fb-section-badge">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                         </svg>
-                        <span>Follow Global Dispatches</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Facebook Posts Interactive Carousel -->
-            <div class="fb-carousel-container" id="fb-carousel-container">
-                <!-- University Selection Tab Bar & Carousel Controls -->
-                <div class="fb-carousel-nav">
-                    <div class="fb-uni-tabs" id="fb-uni-tabs" role="tablist" aria-label="Select Facebook Post by University">
-                        <button type="button" class="fb-uni-tab active" data-index="0" role="tab" aria-selected="true" aria-controls="fb-post-0">
-                            <span class="fb-tab-num">01</span>
-                            <span class="fb-tab-text">
-                                <span class="fb-tab-title">Western Leyte College</span>
-                                <span class="fb-tab-sub">WLC • Ormoc City</span>
-                            </span>
-                        </button>
-                        <button type="button" class="fb-uni-tab" data-index="1" role="tab" aria-selected="false" aria-controls="fb-post-1">
-                            <span class="fb-tab-num">02</span>
-                            <span class="fb-tab-text">
-                                <span class="fb-tab-title">BiPSU University</span>
-                                <span class="fb-tab-sub">STCS • Naval, Biliran</span>
-                            </span>
-                        </button>
-                        <button type="button" class="fb-uni-tab" data-index="2" role="tab" aria-selected="false" aria-controls="fb-post-2">
-                            <span class="fb-tab-num">03</span>
-                            <span class="fb-tab-text">
-                                <span class="fb-tab-title">Leyte Normal University</span>
-                                <span class="fb-tab-sub">DIGITS • Tacloban</span>
-                            </span>
-                        </button>
-                        <button type="button" class="fb-uni-tab" data-index="3" role="tab" aria-selected="false" aria-controls="fb-post-3">
-                            <span class="fb-tab-num">04</span>
-                            <span class="fb-tab-text">
-                                <span class="fb-tab-title">Visayas State University</span>
-                                <span class="fb-tab-sub">VSU • Baybay City</span>
-                            </span>
-                        </button>
-                        <button type="button" class="fb-uni-tab" data-index="4" role="tab" aria-selected="false" aria-controls="fb-post-4">
-                            <span class="fb-tab-num">05</span>
-                            <span class="fb-tab-text">
-                                <span class="fb-tab-title">Southern Leyte State Univ</span>
-                                <span class="fb-tab-sub">SLSU • Sogod Campus</span>
-                            </span>
-                        </button>
+                        <span>Official Dispatches • International Academic Partnerships</span>
                     </div>
-
-                    <div class="fb-carousel-actions">
-                        <div class="fb-slide-counter">
-                            <span class="current-slide" id="fb-counter-current">01</span>
-                            <span class="counter-divider">/</span>
-                            <span class="total-slides">05</span>
-                        </div>
-                        <div class="fb-carousel-arrows">
-                            <button type="button" class="fb-arrow-btn prev" id="fb-prev-btn" aria-label="Previous Facebook post">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                                    <polyline points="15 18 9 12 15 6"></polyline>
-                                </svg>
-                            </button>
-                            <button type="button" class="fb-arrow-btn next" id="fb-next-btn" aria-label="Next Facebook post">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                                    <polyline points="9 18 15 12 9 6"></polyline>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
+                    <h2 class="section-title">Live Facebook Posts &amp; Global Milestones</h2>
+                    <p class="section-sub">Cross-border delegations, university partnerships, and technology immersion programs across the Philippines &amp; Vietnam featuring Nguyen Le Bao Duy (University of Da Nang — SDC)</p>
                 </div>
 
-                <!-- Carousel Viewport & Cards -->
-                <div class="fb-cards-viewport" id="fb-cards-viewport">
-                    <!-- Post 1: Western Leyte College -->
-                    <article class="fb-card active" data-post-id="fb-1" data-index="0" id="fb-post-0">
-                    <div class="fb-card-media-col">
-                        <div class="fb-card-media">
-                            <img src="assets/fb_wlc_ormoc.jpg" alt="University of Danang SDC Delegation at Western Leyte College" loading="lazy">
-                            <div class="fb-media-tag">
-                                <span>Ormoc City, Philippines • WLC Campus</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="fb-card-content-col">
-                        <header class="fb-card-header">
-                            <div class="fb-author-avatar-wrap">
-                                <img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-author-img">
-                                <span class="fb-story-badge"></span>
-                            </div>
-                            <div class="fb-author-meta">
-                                <div class="fb-author-title">
-                                    <span class="fb-author-name">Western Leyte College • CICTE & ACES</span>
-                                    <svg class="fb-verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2">
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                    </svg>
-                                </div>
-                                <div class="fb-post-submeta">
-                                    <span class="fb-time">October 5, 2026</span>
-                                    <span class="fb-dot">•</span>
-                                    <span class="fb-privacy" title="Public">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <line x1="2" y1="12" x2="22" y2="12"></line>
-                                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="fb-card-menu">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                    <circle cx="5" cy="12" r="2"></circle>
-                                    <circle cx="12" cy="12" r="2"></circle>
-                                    <circle cx="19" cy="12" r="2"></circle>
-                                </svg>
-                            </div>
-                        </header>
-                        <div class="fb-card-body">
-                            <p class="fb-post-text">
-                                <a href="https://www.facebook.com/100084703295303/posts/1068173542682746/" target="_blank" rel="noopener noreferrer" class="fb-post-title-link"><strong>Expanding Opportunities Beyond Borders | Western Leyte College</strong></a>
-                                <br><br>
-                                A day of learning, international conversations, and meaningful connections unfolded at Western Leyte College of Ormoc City as the College of ICT and Engineering welcomed the official delegation from the <strong>University of Danang – Software Development Centre (SDC)</strong>.
-                                <br><br>
-                                University leaders Dr. Nguyen Ha Huy Cuong (SDC Director) and <strong>Mr. Nguyen Le Bao Duy</strong> (SDC Apprentice & Software Engineer) met with WLC faculty and the pioneer batch of international immersion students to share technological perspectives, modern software engineering practices, and cross-border career pathways.
-                            </p>
-                            <div class="fb-hashtags">
-                                <span class="fb-hashtag">#WesternLeyteCollege</span>
-                                <span class="fb-hashtag">#UniversityOfDanang</span>
-                                <span class="fb-hashtag">#SDC</span>
-                                <span class="fb-hashtag">#NguyenLeBaoDuy</span>
-                                <span class="fb-hashtag">#InternationalInternship</span>
-                            </div>
-                        </div>
-                        <div class="fb-card-stats">
-                            <div class="fb-reaction-pills">
-                                <span class="reaction-emoji like-emoji">👍</span>
-                                <span class="reaction-emoji heart-emoji">❤️</span>
-                                <span class="reaction-count" data-base-likes="186">186</span>
-                            </div>
-                            <div class="fb-social-counts">
-                                <span>42 comments</span>
-                                <span>•</span>
-                                <span>19 shares</span>
-                            </div>
-                        </div>
-                        <div class="fb-card-actions">
-                            <button class="fb-action-btn like-btn" aria-label="Like post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
-                                </svg>
-                                <span class="btn-label">Like</span>
-                            </button>
-                            <a href="https://www.facebook.com/100084703295303/posts/1068173542682746/" target="_blank" rel="noopener noreferrer" class="fb-action-btn comment-btn" aria-label="Comment on post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                                </svg>
-                                <span class="btn-label">Comment</span>
-                            </a>
-                            <a href="https://www.facebook.com/100084703295303/posts/1068173542682746/" target="_blank" rel="noopener noreferrer" class="fb-action-btn share-btn" aria-label="Share post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="18" cy="5" r="3"></circle>
-                                    <circle cx="6" cy="12" r="3"></circle>
-                                    <circle cx="18" cy="19" r="3"></circle>
-                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                                </svg>
-                                <span class="btn-label">Share</span>
-                            </a>
-                        </div>
-                        <div class="fb-card-footer">
-                            <a href="https://www.facebook.com/100084703295303/posts/1068173542682746/" target="_blank" rel="noopener noreferrer" class="fb-origin-link">
-                                <span>View Original Post on Facebook</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Post 2: Biliran Province State University (BiPSU) -->
-                <article class="fb-card" data-post-id="fb-2" data-index="1" id="fb-post-1">
-                    <div class="fb-card-media-col">
-                        <div class="fb-card-media">
-                            <img src="assets/fb_bipsu_tech.jpg" alt="BiPSU Collaboration with University of Da Nang SDC" loading="lazy">
-                            <div class="fb-media-tag">
-                                <span>Naval, Biliran • Academic Partnership</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="fb-card-content-col">
-                        <header class="fb-card-header">
-                            <div class="fb-author-avatar-wrap">
-                                <img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-author-img">
-                                <span class="fb-story-badge"></span>
-                            </div>
-                            <div class="fb-author-meta">
-                                <div class="fb-author-title">
-                                    <span class="fb-author-name">BIPSU School of Technology & Computer Studies</span>
-                                    <svg class="fb-verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2">
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                    </svg>
-                                </div>
-                                <div class="fb-post-submeta">
-                                    <span class="fb-time">October 2026</span>
-                                    <span class="fb-dot">•</span>
-                                    <span class="fb-privacy" title="Public">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <line x1="2" y1="12" x2="22" y2="12"></line>
-                                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="fb-card-menu">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                    <circle cx="5" cy="12" r="2"></circle>
-                                    <circle cx="12" cy="12" r="2"></circle>
-                                    <circle cx="19" cy="12" r="2"></circle>
-                                </svg>
-                            </div>
-                        </header>
-                        <div class="fb-card-body">
-                            <p class="fb-post-text">
-                                <a href="https://www.facebook.com/bipsustcs/posts/1642928150963929/" target="_blank" rel="noopener noreferrer" class="fb-post-title-link"><strong>BiPSU Strengthens Global Academic Partnerships with The University of Da Nang, Vietnam</strong></a>
-                                <br><br>
-                                In pursuit of its commitment to internationalization and academic excellence, the Biliran Province State University (BiPSU) School of Technology and Computer Studies officially collaborated with the <strong>University of Danang – Software Development Centre (SDC)</strong>.
-                                <br><br>
-                                This partnership expands global immersion programs for IT and Computer Science students, focusing on artificial intelligence, software engineering methodologies, and collaborative digital transformation initiatives between Vietnam and the Philippines.
-                            </p>
-                            <div class="fb-hashtags">
-                                <span class="fb-hashtag">#BiPSUSTCS</span>
-                                <span class="fb-hashtag">#UniversityOfDaNang</span>
-                                <span class="fb-hashtag">#GlobalPartnership</span>
-                                <span class="fb-hashtag">#TechInnovation</span>
-                                <span class="fb-hashtag">#BaoDiStudio</span>
-                            </div>
-                        </div>
-                        <div class="fb-card-stats">
-                            <div class="fb-reaction-pills">
-                                <span class="reaction-emoji heart-emoji">❤️</span>
-                                <span class="reaction-emoji like-emoji">👍</span>
-                                <span class="reaction-emoji star-emoji">💡</span>
-                                <span class="reaction-count" data-base-likes="234">234</span>
-                            </div>
-                            <div class="fb-social-counts">
-                                <span>58 comments</span>
-                                <span>•</span>
-                                <span>31 shares</span>
-                            </div>
-                        </div>
-                        <div class="fb-card-actions">
-                            <button class="fb-action-btn like-btn" aria-label="Like post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
-                                </svg>
-                                <span class="btn-label">Like</span>
-                            </button>
-                            <a href="https://www.facebook.com/bipsustcs/posts/1642928150963929/" target="_blank" rel="noopener noreferrer" class="fb-action-btn comment-btn" aria-label="Comment on post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                                </svg>
-                                <span class="btn-label">Comment</span>
-                            </a>
-                            <a href="https://www.facebook.com/bipsustcs/posts/1642928150963929/" target="_blank" rel="noopener noreferrer" class="fb-action-btn share-btn" aria-label="Share post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="18" cy="5" r="3"></circle>
-                                    <circle cx="6" cy="12" r="3"></circle>
-                                    <circle cx="18" cy="19" r="3"></circle>
-                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                                </svg>
-                                <span class="btn-label">Share</span>
-                            </a>
-                        </div>
-                        <div class="fb-card-footer">
-                            <a href="https://www.facebook.com/bipsustcs/posts/1642928150963929/" target="_blank" rel="noopener noreferrer" class="fb-origin-link">
-                                <span>View Original Post on Facebook</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Post 3: Leyte Normal University (DIGITS) -->
-                <article class="fb-card" data-post-id="fb-3" data-index="2" id="fb-post-2">
-                    <div class="fb-card-media-col">
-                        <div class="fb-card-media">
-                            <img src="assets/fb_lnu_digits.jpg" alt="LNU Global Horizons Symposium with University of Danang SDC" loading="lazy">
-                            <div class="fb-media-tag">
-                                <span>Tacloban City • LNU International Symposium</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="fb-card-content-col">
-                        <header class="fb-card-header">
-                            <div class="fb-author-avatar-wrap">
-                                <img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-author-img">
-                                <span class="fb-story-badge"></span>
-                            </div>
-                            <div class="fb-author-meta">
-                                <div class="fb-author-title">
-                                    <span class="fb-author-name">DIGITS • Leyte Normal University</span>
-                                    <svg class="fb-verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2">
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                    </svg>
-                                </div>
-                                <div class="fb-post-submeta">
-                                    <span class="fb-time">October 9, 2026</span>
-                                    <span class="fb-dot">•</span>
-                                    <span class="fb-privacy" title="Public">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <line x1="2" y1="12" x2="22" y2="12"></line>
-                                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="fb-card-menu">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                    <circle cx="5" cy="12" r="2"></circle>
-                                    <circle cx="12" cy="12" r="2"></circle>
-                                    <circle cx="19" cy="12" r="2"></circle>
-                                </svg>
-                            </div>
-                        </header>
-                        <div class="fb-card-body">
-                            <p class="fb-post-text">
-                                <a href="https://www.facebook.com/digits.org/posts/122140546875004529/" target="_blank" rel="noopener noreferrer" class="fb-post-title-link"><strong>GLOBAL HORIZONS 2026: Exploring Opportunities Beyond Borders with UD-SDC</strong></a>
-                                <br><br>
-                                A step toward global learning and international opportunities! The Leyte Normal University community hosted a monumental international academic exchange with the <strong>University of Danang – Software Development Centre (SDC)</strong>.
-                                <br><br>
-                                Welcoming SDC Director Dr. Nguyen Ha Huy Cuong and <strong>Mr. Nguyen Le Bao Duy</strong>, the symposium connected future software developers and IT students with global industry standards, cross-border internships, and collaborative software projects.
-                            </p>
-                            <div class="fb-hashtags">
-                                <span class="fb-hashtag">#GlobalHorizons2026</span>
-                                <span class="fb-hashtag">#LNUDIGITS</span>
-                                <span class="fb-hashtag">#SoftwareDevelopmentCentre</span>
-                                <span class="fb-hashtag">#InternationalExchange</span>
-                                <span class="fb-hashtag">#BaoDuy</span>
-                            </div>
-                        </div>
-                        <div class="fb-card-stats">
-                            <div class="fb-reaction-pills">
-                                <span class="reaction-emoji like-emoji">👍</span>
-                                <span class="reaction-emoji heart-emoji">❤️</span>
-                                <span class="reaction-count" data-base-likes="312">312</span>
-                            </div>
-                            <div class="fb-social-counts">
-                                <span>64 comments</span>
-                                <span>•</span>
-                                <span>47 shares</span>
-                            </div>
-                        </div>
-                        <div class="fb-card-actions">
-                            <button class="fb-action-btn like-btn" aria-label="Like post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
-                                </svg>
-                                <span class="btn-label">Like</span>
-                            </button>
-                            <a href="https://www.facebook.com/digits.org/posts/122140546875004529/" target="_blank" rel="noopener noreferrer" class="fb-action-btn comment-btn" aria-label="Comment on post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                                </svg>
-                                <span class="btn-label">Comment</span>
-                            </a>
-                            <a href="https://www.facebook.com/digits.org/posts/122140546875004529/" target="_blank" rel="noopener noreferrer" class="fb-action-btn share-btn" aria-label="Share post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="18" cy="5" r="3"></circle>
-                                    <circle cx="6" cy="12" r="3"></circle>
-                                    <circle cx="18" cy="19" r="3"></circle>
-                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                                </svg>
-                                <span class="btn-label">Share</span>
-                            </a>
-                        </div>
-                        <div class="fb-card-footer">
-                            <a href="https://www.facebook.com/digits.org/posts/122140546875004529/" target="_blank" rel="noopener noreferrer" class="fb-origin-link">
-                                <span>View Original Post on Facebook</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Post 4: Visayas State University (VSU) -->
-                <article class="fb-card" data-post-id="fb-4" data-index="3" id="fb-post-3">
-                    <div class="fb-card-media-col">
-                        <div class="fb-card-media">
-                            <img src="assets/fb_vsu_partnership.jpg" alt="Visayas State University & University of Da Nang SDC MOU" loading="lazy">
-                            <div class="fb-media-tag">
-                                <span>Baybay City, Leyte • VSU Executive Boardroom</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="fb-card-content-col">
-                        <header class="fb-card-header">
-                            <div class="fb-author-avatar-wrap">
-                                <img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-author-img">
-                                <span class="fb-story-badge"></span>
-                            </div>
-                            <div class="fb-author-meta">
-                                <div class="fb-author-title">
-                                    <span class="fb-author-name">Visayas State University (VSU)</span>
-                                    <svg class="fb-verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2">
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                    </svg>
-                                </div>
-                                <div class="fb-post-submeta">
-                                    <span class="fb-time">October 2026</span>
-                                    <span class="fb-dot">•</span>
-                                    <span class="fb-privacy" title="Public">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <line x1="2" y1="12" x2="22" y2="12"></line>
-                                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="fb-card-menu">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                    <circle cx="5" cy="12" r="2"></circle>
-                                    <circle cx="12" cy="12" r="2"></circle>
-                                    <circle cx="19" cy="12" r="2"></circle>
-                                </svg>
-                            </div>
-                        </header>
-                        <div class="fb-card-body">
-                            <p class="fb-post-text">
-                                <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="fb-post-title-link"><strong>Visayas State University & Software Development Centre (SDC) - University of Da Nang Strategic MOU</strong></a>
-                                <br><br>
-                                We strengthened our internationalization efforts as Visayas State University (VSU) and the <strong>Software Development Centre (SDC) of the University of Danang</strong> in Vietnam signed a historic Memorandum of Understanding (MOU).
-                                <br><br>
-                                This milestone agreement establishes collaborative research, international internship pathways, and advanced technology transfers, bridging Vietnamese and Philippine academic talent in cutting-edge software engineering.
-                            </p>
-                            <div class="fb-hashtags">
-                                <span class="fb-hashtag">#VisayasStateUniversity</span>
-                                <span class="fb-hashtag">#UDSDC</span>
-                                <span class="fb-hashtag">#Internationalization</span>
-                                <span class="fb-hashtag">#StrategicPartnership</span>
-                                <span class="fb-hashtag">#DaNangTech</span>
-                            </div>
-                        </div>
-                        <div class="fb-card-stats">
-                            <div class="fb-reaction-pills">
-                                <span class="reaction-emoji heart-emoji">❤️</span>
-                                <span class="reaction-emoji like-emoji">👍</span>
-                                <span class="reaction-emoji star-emoji">💡</span>
-                                <span class="reaction-count" data-base-likes="289">289</span>
-                            </div>
-                            <div class="fb-social-counts">
-                                <span>51 comments</span>
-                                <span>•</span>
-                                <span>36 shares</span>
-                            </div>
-                        </div>
-                        <div class="fb-card-actions">
-                            <button class="fb-action-btn like-btn" aria-label="Like post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
-                                </svg>
-                                <span class="btn-label">Like</span>
-                            </button>
-                            <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="fb-action-btn comment-btn" aria-label="Comment on post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                                </svg>
-                                <span class="btn-label">Comment</span>
-                            </a>
-                            <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="fb-action-btn share-btn" aria-label="Share post">
-                                <svg class="fb-action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="18" cy="5" r="3"></circle>
-                                    <circle cx="6" cy="12" r="3"></circle>
-                                    <circle cx="18" cy="19" r="3"></circle>
-                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                                </svg>
-                                <span class="btn-label">Share</span>
-                            </a>
-                        </div>
-                        <div class="fb-card-footer">
-                            <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="fb-origin-link">
-                                <span>View Original Post on Facebook</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Post 5: Southern Leyte State University (SLSU) -->
-                <article class="fb-card" data-post-id="fb-5" data-index="4" id="fb-post-4">
-                    <div class="fb-card-media-col">
-                        <div class="fb-card-media">
-                            <img src="assets/fb_slsu_advances.jpg" alt="SLSU Advances International Partnerships in Academic, Research & AI Innovation" loading="lazy">
-                            <div class="fb-media-tag">
-                                <span>Sogod, Southern Leyte • SLSU Main Campus</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="fb-card-content-col">
-                        <header class="fb-card-header">
-                            <div class="fb-author-avatar-wrap">
-                                <img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-author-img">
-                                <span class="fb-story-badge"></span>
-                            </div>
-                            <div class="fb-author-meta">
-                                <div class="fb-author-title">
-                                    <span class="fb-author-name">Southern Leyte State University • Global Partnerships</span>
-                                    <svg class="fb-verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2">
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                    </svg>
-                                </div>
-                                <div class="fb-post-submeta">
-                                    <span class="fb-time">October 12, 2026</span>
-                                    <span class="fb-dot">•</span>
-                                    <span class="fb-privacy" title="Public">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <line x1="2" y1="12" x2="22" y2="12"></line>
-                                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
-                        </header>
-                        <div class="fb-card-body">
-                            <p class="fb-post-text">
-                                <strong>SLSU Advances International Partnerships in Academic, Research, Innovation, Publication, and Extension Programs</strong> with the University of Danang – Software Development Center (UD–SDC), Vietnam.
-                            </p>
-                            <p class="fb-post-text-body">
-                                Southern Leyte State University strengthened its cross-border academic alliances through the SLSU–UD Vietnam Strategic Research &amp; Innovation Meeting. Led by University President Dr. Jude A. Duarte, VP for Academic Affairs Dr. Constantino G. Medilo, Jr., and Global Engagement Director Dr. Ingrid M. Uy together with the UD–SDC delegation, the bilateral conference established strategic roadmaps in AI innovation, software engineering, co-authored scholarly publications, and community outreach aligning directly with UN Sustainable Development Goals (SDGs 4, 9, 11 &amp; 17).
-                            </p>
-                            <div class="fb-post-tags">
-                                <span class="fb-tag">#SLSUInternational</span>
-                                <span class="fb-tag">#UniversityOfDanang</span>
-                                <span class="fb-tag">#UDSDC</span>
-                                <span class="fb-tag">#StrategicResearch</span>
-                                <span class="fb-tag">#GlobalPartnerships</span>
-                            </div>
-                        </div>
-                        <div class="fb-engagement-bar">
-                            <div class="fb-reactions-count">
-                                <span class="fb-reaction-icon-group">
-                                    <span class="reaction-badge like">👍</span>
-                                    <span class="reaction-badge heart">❤️</span>
-                                    <span class="reaction-badge care">💡</span>
+                <div class="fb-carousel-container" id="fb-carousel-container" style="max-width: 1120px; margin: 0 auto;">
+                    <div class="fb-carousel-nav">
+                        <div class="fb-uni-tabs" id="fb-uni-tabs" role="tablist" aria-label="Select Facebook Post by University">
+                            <button type="button" class="fb-uni-tab active" data-index="0" role="tab" aria-selected="true" aria-controls="fb-post-0">
+                                <span class="fb-tab-num">01</span>
+                                <span class="fb-tab-text">
+                                    <span class="fb-tab-title">Western Leyte College</span>
+                                    <span class="fb-tab-sub">WLC • Ormoc City</span>
                                 </span>
-                                <span class="reaction-count" data-base-likes="468">468</span>
-                            </div>
-                            <div class="fb-feedback-stats">
-                                <span>52 comments</span>
-                                <span class="fb-dot">•</span>
-                                <span>94 shares</span>
-                            </div>
-                        </div>
-                        <div class="fb-card-actions">
-                            <button type="button" class="fb-action-btn like-btn" aria-label="Like Post">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
-                                </svg>
-                                <span class="btn-label">Like</span>
                             </button>
-                            <button type="button" class="fb-action-btn comment-btn" aria-label="Comment on Post">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                                </svg>
-                                <span class="btn-label">Comment</span>
+                            <button type="button" class="fb-uni-tab" data-index="1" role="tab" aria-selected="false" aria-controls="fb-post-1">
+                                <span class="fb-tab-num">02</span>
+                                <span class="fb-tab-text">
+                                    <span class="fb-tab-title">BiPSU University</span>
+                                    <span class="fb-tab-sub">STCS • Naval, Biliran</span>
+                                </span>
                             </button>
-                            <a href="https://southernleytestateu.edu.ph/index.php/en/menu-page-home/4450-slsu-advances-international-partnerships-in-academic-research-innovation-publication-and-extension-programs" target="_blank" rel="noopener noreferrer" class="fb-action-btn share-btn" aria-label="Share Post">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="18" cy="5" r="3"></circle>
-                                    <circle cx="6" cy="12" r="3"></circle>
-                                    <circle cx="18" cy="19" r="3"></circle>
-                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                                </svg>
-                                <span class="btn-label">Share</span>
-                            </a>
+                            <button type="button" class="fb-uni-tab" data-index="2" role="tab" aria-selected="false" aria-controls="fb-post-2">
+                                <span class="fb-tab-num">03</span>
+                                <span class="fb-tab-text">
+                                    <span class="fb-tab-title">Leyte Normal University</span>
+                                    <span class="fb-tab-sub">DIGITS • Tacloban</span>
+                                </span>
+                            </button>
+                            <button type="button" class="fb-uni-tab" data-index="3" role="tab" aria-selected="false" aria-controls="fb-post-3">
+                                <span class="fb-tab-num">04</span>
+                                <span class="fb-tab-text">
+                                    <span class="fb-tab-title">Visayas State University</span>
+                                    <span class="fb-tab-sub">VSU • Baybay City</span>
+                                </span>
+                            </button>
+                            <button type="button" class="fb-uni-tab" data-index="4" role="tab" aria-selected="false" aria-controls="fb-post-4">
+                                <span class="fb-tab-num">05</span>
+                                <span class="fb-tab-text">
+                                    <span class="fb-tab-title">Southern Leyte State Univ</span>
+                                    <span class="fb-tab-sub">SLSU • Sogod Campus</span>
+                                </span>
+                            </button>
                         </div>
-                        <div class="fb-card-footer">
-                            <a href="https://southernleytestateu.edu.ph/index.php/en/menu-page-home/4450-slsu-advances-international-partnerships-in-academic-research-innovation-publication-and-extension-programs" target="_blank" rel="noopener noreferrer" class="fb-origin-link">
-                                <span>View Official Article on SLSU Portal</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                </svg>
-                            </a>
+
+                        <div class="fb-carousel-actions">
+                            <div class="fb-slide-counter">
+                                <span class="current-slide" id="fb-counter-current">01</span>
+                                <span class="counter-divider">/</span>
+                                <span class="total-slides">05</span>
+                            </div>
+                            <div class="fb-carousel-arrows">
+                                <button type="button" class="fb-arrow-btn prev" id="fb-prev-btn" aria-label="Previous Facebook post">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                </button>
+                                <button type="button" class="fb-arrow-btn next" id="fb-next-btn" aria-label="Next Facebook post">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </article>
-            </div>
 
-            <!-- Bottom Carousel Progress Dots -->
-            <div class="fb-carousel-dots" id="fb-carousel-dots" role="tablist" aria-label="Post position dots">
-                <button type="button" class="fb-dot active" data-index="0" aria-label="Go to post 1"></button>
-                <button type="button" class="fb-dot" data-index="1" aria-label="Go to post 2"></button>
-                <button type="button" class="fb-dot" data-index="2" aria-label="Go to post 3"></button>
-                <button type="button" class="fb-dot" data-index="3" aria-label="Go to post 4"></button>
-                <button type="button" class="fb-dot" data-index="4" aria-label="Go to post 5"></button>
-            </div>
-        </div>
+                    <div class="fb-cards-viewport" id="fb-cards-viewport">
+                        <!-- Post 1: Western Leyte College -->
+                        <article class="fb-card active" data-post-id="fb-1" data-index="0" id="fb-post-0">
+                            <div class="fb-card-media-col">
+                                <div class="fb-card-media">
+                                    <img src="assets/fb_wlc_ormoc.jpg" alt="University of Danang SDC Delegation at Western Leyte College" loading="lazy">
+                                    <div class="fb-media-tag"><span>Ormoc City, Philippines • WLC Campus</span></div>
+                                </div>
+                            </div>
+                            <div class="fb-card-content-col">
+                                <header class="fb-card-header">
+                                    <div class="fb-author-avatar-wrap">
+                                        <img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-author-img">
+                                    </div>
+                                    <div class="fb-author-meta">
+                                        <div class="fb-author-title">
+                                            <span class="fb-author-name">Western Leyte College • CICTE &amp; ACES</span>
+                                            <svg class="fb-verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                        </div>
+                                        <div class="fb-post-submeta"><span class="fb-time">October 5, 2026</span></div>
+                                    </div>
+                                </header>
+                                <div class="fb-card-body">
+                                    <p class="fb-post-text">
+                                        <a href="https://www.facebook.com/100084703295303/posts/1068173542682746/" target="_blank" rel="noopener noreferrer" class="fb-post-title-link"><strong>Expanding Opportunities Beyond Borders | Western Leyte College</strong></a>
+                                        <br><br>
+                                        A day of learning, international conversations, and meaningful connections unfolded at Western Leyte College of Ormoc City as the College of ICT and Engineering welcomed the official delegation from the <strong>University of Danang – Software Development Centre (SDC)</strong>, featuring Dr. Nguyen Ha Huy Cuong and <strong>Mr. Nguyen Le Bao Duy</strong>.
+                                    </p>
+                                </div>
+                                <div class="fb-card-stats">
+                                    <div class="fb-reaction-pills"><span>👍 ❤️</span><span class="reaction-count" data-base-likes="186">186</span></div>
+                                    <div class="fb-social-counts"><span>42 comments • 19 shares</span></div>
+                                </div>
+                                <div class="fb-card-actions">
+                                    <button type="button" class="fb-action-btn like-btn"><span class="btn-label">Like</span></button>
+                                    <a href="https://www.facebook.com/100084703295303/posts/1068173542682746/" target="_blank" rel="noopener noreferrer" class="fb-action-btn"><span class="btn-label">View Post ↗</span></a>
+                                </div>
+                            </div>
+                        </article>
 
-        <!-- Facebook Section Footer CTA -->
-            <div class="fb-section-cta">
-                <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="primary-btn fb-cta-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
-                    <span>Explore Full Academic Partnerships on Facebook →</span>
-                </a>
+                        <!-- Post 2: BiPSU -->
+                        <article class="fb-card" data-post-id="fb-2" data-index="1" id="fb-post-1">
+                            <div class="fb-card-media-col">
+                                <div class="fb-card-media">
+                                    <img src="assets/fb_bipsu_tech.jpg" alt="BiPSU Collaboration with University of Da Nang SDC" loading="lazy">
+                                    <div class="fb-media-tag"><span>Naval, Biliran • Academic Partnership</span></div>
+                                </div>
+                            </div>
+                            <div class="fb-card-content-col">
+                                <header class="fb-card-header">
+                                    <div class="fb-author-avatar-wrap"><img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-author-img"></div>
+                                    <div class="fb-author-meta">
+                                        <div class="fb-author-title">
+                                            <span class="fb-author-name">BIPSU School of Technology &amp; Computer Studies</span>
+                                            <svg class="fb-verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                        </div>
+                                        <div class="fb-post-submeta"><span class="fb-time">October 2026</span></div>
+                                    </div>
+                                </header>
+                                <div class="fb-card-body">
+                                    <p class="fb-post-text">
+                                        <a href="https://www.facebook.com/bipsustcs/posts/1642928150963929/" target="_blank" rel="noopener noreferrer" class="fb-post-title-link"><strong>BiPSU Strengthens Global Academic Partnerships with The University of Da Nang</strong></a>
+                                        <br><br>
+                                        BiPSU School of Technology and Computer Studies officially collaborated with the <strong>University of Danang – SDC</strong>, expanding global immersion programs in artificial intelligence and software engineering between Vietnam and the Philippines.
+                                    </p>
+                                </div>
+                                <div class="fb-card-stats">
+                                    <div class="fb-reaction-pills"><span>❤️ 👍</span><span class="reaction-count" data-base-likes="234">234</span></div>
+                                    <div class="fb-social-counts"><span>58 comments • 31 shares</span></div>
+                                </div>
+                                <div class="fb-card-actions">
+                                    <button type="button" class="fb-action-btn like-btn"><span class="btn-label">Like</span></button>
+                                    <a href="https://www.facebook.com/bipsustcs/posts/1642928150963929/" target="_blank" rel="noopener noreferrer" class="fb-action-btn"><span class="btn-label">View Post ↗</span></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 3: LNU -->
+                        <article class="fb-card" data-post-id="fb-3" data-index="2" id="fb-post-2">
+                            <div class="fb-card-media-col">
+                                <div class="fb-card-media">
+                                    <img src="assets/fb_lnu_digits.jpg" alt="LNU Global Horizons Symposium" loading="lazy">
+                                    <div class="fb-media-tag"><span>Tacloban City • LNU International Symposium</span></div>
+                                </div>
+                            </div>
+                            <div class="fb-card-content-col">
+                                <header class="fb-card-header">
+                                    <div class="fb-author-avatar-wrap"><img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-author-img"></div>
+                                    <div class="fb-author-meta">
+                                        <div class="fb-author-title">
+                                            <span class="fb-author-name">DIGITS • Leyte Normal University</span>
+                                            <svg class="fb-verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                        </div>
+                                        <div class="fb-post-submeta"><span class="fb-time">October 9, 2026</span></div>
+                                    </div>
+                                </header>
+                                <div class="fb-card-body">
+                                    <p class="fb-post-text">
+                                        <a href="https://www.facebook.com/digits.org/posts/122140546875004529/" target="_blank" rel="noopener noreferrer" class="fb-post-title-link"><strong>GLOBAL HORIZONS 2026: Exploring Opportunities Beyond Borders with UD-SDC</strong></a>
+                                        <br><br>
+                                        Welcoming SDC Director Dr. Nguyen Ha Huy Cuong and <strong>Mr. Nguyen Le Bao Duy</strong>, the LNU symposium connected future developers with global industry standards and cross-border internships.
+                                    </p>
+                                </div>
+                                <div class="fb-card-stats">
+                                    <div class="fb-reaction-pills"><span>👍 ❤️</span><span class="reaction-count" data-base-likes="312">312</span></div>
+                                    <div class="fb-social-counts"><span>64 comments • 47 shares</span></div>
+                                </div>
+                                <div class="fb-card-actions">
+                                    <button type="button" class="fb-action-btn like-btn"><span class="btn-label">Like</span></button>
+                                    <a href="https://www.facebook.com/digits.org/posts/122140546875004529/" target="_blank" rel="noopener noreferrer" class="fb-action-btn"><span class="btn-label">View Post ↗</span></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 4: VSU -->
+                        <article class="fb-card" data-post-id="fb-4" data-index="3" id="fb-post-3">
+                            <div class="fb-card-media-col">
+                                <div class="fb-card-media">
+                                    <img src="assets/fb_vsu_partnership.jpg" alt="Visayas State University & UD-SDC MOU" loading="lazy">
+                                    <div class="fb-media-tag"><span>Baybay City, Leyte • VSU Executive Boardroom</span></div>
+                                </div>
+                            </div>
+                            <div class="fb-card-content-col">
+                                <header class="fb-card-header">
+                                    <div class="fb-author-avatar-wrap"><img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-author-img"></div>
+                                    <div class="fb-author-meta">
+                                        <div class="fb-author-title">
+                                            <span class="fb-author-name">Visayas State University (VSU)</span>
+                                            <svg class="fb-verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                        </div>
+                                        <div class="fb-post-submeta"><span class="fb-time">October 2026</span></div>
+                                    </div>
+                                </header>
+                                <div class="fb-card-body">
+                                    <p class="fb-post-text">
+                                        <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="fb-post-title-link"><strong>Visayas State University &amp; UD-SDC Strategic MOU Signing</strong></a>
+                                        <br><br>
+                                        Visayas State University and the <strong>Software Development Centre (SDC) of the University of Danang</strong> signed a historic MOU establishing collaborative AI research, internships, and technology transfers.
+                                    </p>
+                                </div>
+                                <div class="fb-card-stats">
+                                    <div class="fb-reaction-pills"><span>❤️ 👍</span><span class="reaction-count" data-base-likes="289">289</span></div>
+                                    <div class="fb-social-counts"><span>51 comments • 36 shares</span></div>
+                                </div>
+                                <div class="fb-card-actions">
+                                    <button type="button" class="fb-action-btn like-btn"><span class="btn-label">Like</span></button>
+                                    <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="fb-action-btn"><span class="btn-label">View Post ↗</span></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 5: SLSU -->
+                        <article class="fb-card" data-post-id="fb-5" data-index="4" id="fb-post-4">
+                            <div class="fb-card-media-col">
+                                <div class="fb-card-media">
+                                    <img src="assets/fb_slsu_advances.jpg" alt="SLSU Advances International Partnerships" loading="lazy">
+                                    <div class="fb-media-tag"><span>Sogod, Southern Leyte • SLSU Main Campus</span></div>
+                                </div>
+                            </div>
+                            <div class="fb-card-content-col">
+                                <header class="fb-card-header">
+                                    <div class="fb-author-avatar-wrap"><img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy" class="fb-author-img"></div>
+                                    <div class="fb-author-meta">
+                                        <div class="fb-author-title">
+                                            <span class="fb-author-name">Southern Leyte State University • Global Partnerships</span>
+                                            <svg class="fb-verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                        </div>
+                                        <div class="fb-post-submeta"><span class="fb-time">October 12, 2026</span></div>
+                                    </div>
+                                </header>
+                                <div class="fb-card-body">
+                                    <p class="fb-post-text">
+                                        <a href="https://southernleytestateu.edu.ph/index.php/en/menu-page-home/4450-slsu-advances-international-partnerships-in-academic-research-innovation-publication-and-extension-programs" target="_blank" rel="noopener noreferrer" class="fb-post-title-link"><strong>SLSU Advances International Partnerships in Research &amp; Innovation</strong></a>
+                                        <br><br>
+                                        Southern Leyte State University leadership and the UD–SDC delegation established strategic roadmaps in AI innovation, software engineering, and scholarly co-publications aligned with UN SDGs 4, 9, 11 &amp; 17.
+                                    </p>
+                                </div>
+                                <div class="fb-card-stats">
+                                    <div class="fb-reaction-pills"><span>👍 ❤️</span><span class="reaction-count" data-base-likes="468">468</span></div>
+                                    <div class="fb-social-counts"><span>52 comments • 94 shares</span></div>
+                                </div>
+                                <div class="fb-card-actions">
+                                    <button type="button" class="fb-action-btn like-btn"><span class="btn-label">Like</span></button>
+                                    <a href="https://southernleytestateu.edu.ph/index.php/en/menu-page-home/4450-slsu-advances-international-partnerships-in-academic-research-innovation-publication-and-extension-programs" target="_blank" rel="noopener noreferrer" class="fb-action-btn"><span class="btn-label">Official Article ↗</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="fb-carousel-dots" id="fb-carousel-dots" role="tablist" aria-label="Post position dots">
+                        <button type="button" class="fb-dot active" data-index="0" aria-label="Go to post 1"></button>
+                        <button type="button" class="fb-dot" data-index="1" aria-label="Go to post 2"></button>
+                        <button type="button" class="fb-dot" data-index="2" aria-label="Go to post 3"></button>
+                        <button type="button" class="fb-dot" data-index="3" aria-label="Go to post 4"></button>
+                        <button type="button" class="fb-dot" data-index="4" aria-label="Go to post 5"></button>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Link to Secondary Subpage: Client Projects & Visuals -->
-        <section class="templates-hub-banner-section">
-            <div class="templates-hub-banner has-spotlight">
-                <div class="hub-banner-content">
-                    <span class="hub-badge">Design Factory & Client Showcase</span>
-                    <h3 class="hub-title">Explore Bespoke Client Portfolios & Design Factory Demos</h3>
-                    <p class="hub-desc">Looking for our delivered client websites, 11 interactive template demos, or brand visual systems? All client showcases and creative templates are preserved on our dedicated Design Factory subpage.</p>
+        <!-- =================================================================
+             5. CONTACT SECTION (Light Radial Canvas + L-Border Inputs matching 1:141)
+             ================================================================= -->
+        <section class="tg-contact-section" id="contact">
+            <div class="tg-container">
+                <div class="tg-boxed-header reveal-on-scroll">
+                    <h2>CONTACT</h2>
                 </div>
-                <div class="hub-banner-action">
-                    <a href="templates.html" class="primary-btn">
-                        <span>Explore Client Projects & 11 Template Demos →</span>
-                    </a>
+
+                <p class="tg-contact-intro reveal-on-scroll">
+                    Need a production-grade AI system, a custom portfolio crafted in 24 hours, or academic collaboration with UD–SDC? Leave a message below or connect with me directly.
+                </p>
+                <div class="tg-contact-direct-links reveal-on-scroll">
+                    <span>Zalo Direct: <a href="https://zalo.me/0979605867" target="_blank" rel="noopener noreferrer">+84 979.605.867</a></span>
+                    <span>•</span>
+                    <span>GitHub: <a href="https://github.com/baonin0610" target="_blank" rel="noopener noreferrer">@baonin0610</a></span>
+                    <span>•</span>
+                    <span>Da Nang, Vietnam (GMT+7)</span>
                 </div>
+
+                <img src="assets/figma/separator-black.png" alt="" class="tg-separator reveal-on-scroll">
+
+                <form class="tg-contact-form reveal-on-scroll" id="tg-contact-form">
+                    <div class="tg-input-group">
+                        <input type="text" id="tg-name" class="tg-input" placeholder="ENTER YOUR NAME*" required aria-label="Your Name">
+                    </div>
+                    <div class="tg-input-group">
+                        <input type="email" id="tg-email" class="tg-input" placeholder="ENTER YOUR EMAIL*" required aria-label="Your Email">
+                    </div>
+                    <div class="tg-input-group">
+                        <input type="tel" id="tg-phone" class="tg-input" placeholder="PHONE NUMBER / ZALO" aria-label="Phone Number">
+                    </div>
+                    <div class="tg-input-group">
+                        <textarea id="tg-message" class="tg-input tg-textarea" placeholder="YOUR MESSAGE*" required aria-label="Your Message"></textarea>
+                    </div>
+
+                    <button type="submit" class="tg-bar-btn dark tg-submit-btn">SUBMIT</button>
+                    <div class="tg-form-feedback" id="tg-form-feedback" role="status"></div>
+                </form>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="footer-container">
-            <div class="footer-brand">
-                <span class="footer-logo">BaoDi.<span>Studio</span></span>
-                <p class="footer-tagline">Curated Web Layout Factory & Digital Identity by Nguyen Le Bao Duy</p>
-            </div>
-            <div class="footer-socials">
-                <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
-                    <span>Facebook</span>
-                </a>
-                <a href="https://github.com/baonin0610" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                    <span>GitHub</span>
-                </a>
-                <a href="https://zalo.me/0979605867" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Zalo">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                    </svg>
-                    <span>Zalo (+84 979.605.867)</span>
-                </a>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 BaoDi Studio. All rights reserved.</p>
-                <p class="footer-status-pill"><span class="status-indicator-dot"></span> Ready to deploy 24/7</p>
-            </div>
+    <!-- =================================================================
+         6. FOOTER (#1A1A1A, matching Figma 1:814)
+         ================================================================= -->
+    <footer class="tg-footer">
+        <button type="button" class="tg-back-to-top" id="tg-back-to-top" aria-label="Back to Top">
+            <img src="assets/figma/double-arrow.svg" alt="" width="15" height="15" style="transform: rotate(-90deg);">
+            <span>BACK TO TOP</span>
+        </button>
+
+        <div class="tg-footer-socials">
+            <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="tg-footer-social-icon" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                    <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0z"/>
+                </svg>
+            </a>
+            <a href="https://github.com/baonin0610" target="_blank" rel="noopener noreferrer" class="tg-footer-social-icon" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+            </a>
+            <a href="https://zalo.me/0979605867" target="_blank" rel="noopener noreferrer" class="tg-footer-social-icon" aria-label="Zalo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </a>
+            <a href="templates.html" class="tg-footer-social-icon" aria-label="Templates Hub" title="11 Client Templates">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+            </a>
         </div>
+
+        <p class="tg-footer-copy"><strong>&copy;2026 Nguyen Le Bao Duy (BaoDi Studio)</strong> All Rights Reserved.</p>
     </footer>
 
-
-    <!-- Live Template Preview Modal -->
+    <!-- Live Template Preview Modal (for Portfolio Demo Buttons) -->
     <div id="preview-modal" class="preview-modal">
         <div class="preview-modal-header">
             <button class="preview-back-btn" id="close-preview-modal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-                <span>Back to Hub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Back to Portfolio</span>
             </button>
-            
             <div class="viewport-controls">
-                <button class="viewport-btn active" data-viewport="desktop" aria-label="Desktop View">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                        <line x1="8" y1="21" x2="16" y2="21"></line>
-                        <line x1="12" y1="17" x2="12" y2="21"></line>
-                    </svg>
-                    <span>Desktop</span>
-                </button>
-                <button class="viewport-btn" data-viewport="tablet" aria-label="Tablet View">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
-                        <line x1="12" y1="18" x2="12" y2="18"></line>
-                    </svg>
-                    <span>Tablet</span>
-                </button>
-                <button class="viewport-btn" data-viewport="mobile" aria-label="Mobile View">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                        <line x1="12" y1="18" x2="12" y2="18"></line>
-                    </svg>
-                    <span>Mobile</span>
-                </button>
+                <button class="viewport-btn active" data-viewport="desktop" aria-label="Desktop View"><span>Desktop</span></button>
+                <button class="viewport-btn" data-viewport="tablet" aria-label="Tablet View"><span>Tablet</span></button>
+                <button class="viewport-btn" data-viewport="mobile" aria-label="Mobile View"><span>Mobile</span></button>
             </div>
-
             <div class="preview-header-right">
                 <span class="preview-template-title" id="preview-title">Template Name</span>
-                <a href="#" target="_blank" class="preview-external-btn" id="preview-external-link">
-                    <span>Full Screen</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                </a>
+                <a href="#" target="_blank" class="preview-external-btn" id="preview-external-link"><span>Full Screen</span></a>
             </div>
         </div>
         <div class="preview-iframe-container">
-            <!-- Loader Spinner -->
-            <div class="iframe-loading-spinner" id="iframe-loader">
-                <div class="spinner-ring"></div>
-                <span>Loading Template...</span>
-                <span class="spinner-subtext">Please hold on, loading client portfolio...</span>
-            </div>
-
-            <!-- Security Warning Toast Overlay inside Live Preview -->
-            <div id="modal-security-toast" class="modal-security-toast">
-                <div class="modal-sec-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        <line x1="12" y1="8" x2="12" y2="12"></line>
-                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                    </svg>
-                </div>
-                <div class="modal-sec-content">
-                    <div class="modal-sec-title">🛡️ SECURITY & CLIENT DATA PROTECTION NOTICE</div>
-                    <div class="modal-sec-desc">DO NOT MISUSE CLIENT INFORMATION. ACCESS LOGS AND IP ADDRESSES ARE MONITORED TO PREVENT UNAUTHORIZED USAGE.</div>
-                </div>
-                <button class="modal-sec-close" id="close-modal-security-toast" aria-label="Close Security Notice">&times;</button>
-            </div>
-
+            <div class="iframe-loading-spinner" id="iframe-loader"><div class="spinner-ring"></div><span>Loading Template...</span></div>
             <div class="preview-iframe-wrapper desktop" id="preview-iframe-wrapper">
                 <iframe id="preview-iframe" src="" title="Live Template Preview"></iframe>
             </div>
@@ -1237,143 +893,41 @@
     <div id="guide-modal" class="guide-modal">
         <div class="guide-modal-content">
             <button class="guide-modal-close" id="close-guide-btn" aria-label="Close Guide">&times;</button>
-            <div class="guide-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="guide-icon">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                </svg>
-                <h2>User Guide & Ordering Process</h2>
-            </div>
-            
+            <div class="guide-header"><h2>User Guide &amp; Ordering Process</h2></div>
             <div class="guide-tabs">
                 <button class="guide-tab-btn active" data-tab="guide-tab-1">1. Experience</button>
-                <button class="guide-tab-btn" data-tab="guide-tab-2">2. Order & Customize</button>
-                <button class="guide-tab-btn" data-tab="guide-tab-3">3. Deploy & Run</button>
+                <button class="guide-tab-btn" data-tab="guide-tab-2">2. Order &amp; Customize</button>
+                <button class="guide-tab-btn" data-tab="guide-tab-3">3. Deploy &amp; Run</button>
             </div>
-            
             <div class="guide-tab-content active" id="guide-tab-1">
-                <h3>🔍 Discover & Interact</h3>
+                <h3>🔍 Discover &amp; Interact</h3>
                 <ul class="guide-steps">
-                    <li>
-                        <div class="step-num">01</div>
-                        <div class="step-text">
-                            <strong>Select Layout:</strong> Scroll down to <strong>Design Factory</strong> to browse 9 premium portfolio templates tailored for creative industries.
-                        </div>
-                    </li>
-                    <li>
-                        <div class="step-num">02</div>
-                        <div class="step-text">
-                            <strong>Live Preview (Launch):</strong> Tap <strong>Launch</strong> on any card to open the interactive viewport simulator directly.
-                        </div>
-                    </li>
-                    <li>
-                        <div class="step-num">03</div>
-                        <div class="step-text">
-                            <strong>Viewport Testing:</strong> Tap <strong>[Desktop]</strong>, <strong>[Tablet]</strong>, <strong>[Mobile]</strong> buttons in the preview header to verify fluid responsiveness.
-                        </div>
-                    </li>
+                    <li><div class="step-num">01</div><div class="step-text"><strong>Select Layout:</strong> Browse 11 bespoke portfolio templates at <a href="templates.html">Design Factory</a> or click <strong>DEMO</strong> on Portfolio tiles above.</div></li>
+                    <li><div class="step-num">02</div><div class="step-text"><strong>Live Viewport Check:</strong> Switch smoothly between Desktop, Tablet, and Mobile views inside the preview simulator.</div></li>
                 </ul>
             </div>
-            
             <div class="guide-tab-content" id="guide-tab-2">
-                <h3>📋 Save Links & Request Customization</h3>
+                <h3>📋 Customize Within 24 Hours</h3>
                 <ul class="guide-steps">
-                    <li>
-                        <div class="step-num">01</div>
-                        <div class="step-text">
-                            <strong>Copy Template Link:</strong> Click <strong>Copy</strong> next to the Launch button to copy the direct URL of your favorite design to clipboard.
-                        </div>
-                    </li>
-                    <li>
-                        <div class="step-num">02</div>
-                        <div class="step-text">
-                            <strong>Discuss on Forum:</strong> Scroll down to <strong>Client Feedback Board</strong>, select the target template, and post your questions or custom layout ideas.
-                        </div>
-                    </li>
-                    <li>
-                        <div class="step-num">03</div>
-                        <div class="step-text">
-                            <strong>Direct Zalo Chat:</strong> Or for the fastest support, click the floating <strong>Personalization</strong> badge or message Duy directly via Zalo at <strong>0979605867</strong>.
-                        </div>
-                    </li>
+                    <li><div class="step-num">01</div><div class="step-text"><strong>Direct Zalo Chat:</strong> Message Bao Duy via Zalo at <strong>0979.605.867</strong> or submit the Contact form below.</div></li>
                 </ul>
             </div>
-            
             <div class="guide-tab-content" id="guide-tab-3">
-                <h3>🚀 Handover & Lifetime Hosting</h3>
+                <h3>🚀 Handover &amp; $0 Lifetime Hosting</h3>
                 <ul class="guide-steps">
-                    <li>
-                        <div class="step-num">01</div>
-                        <div class="step-text">
-                            <strong>Content Personalization:</strong> Send your texts, headshots, project images, and social links. Duy will personalize your copy and styles within 24 hours.
-                        </div>
-                    </li>
-                    <li>
-                        <div class="step-num">02</div>
-                        <div class="step-text">
-                            <strong>$0 Lifetime Hosting:</strong> Your final portfolio will run on <strong>GitHub Pages</strong> static cloud hosting. No annual hosting fee, completely free forever.
-                        </div>
-                    </li>
-                    <li>
-                        <div class="step-num">03</div>
-                        <div class="step-text">
-                            <strong>Custom Domains:</strong> Duy provides free configuration for custom domains (e.g. `yourname.com`) to make your digital identity fully professional.
-                        </div>
-                    </li>
+                    <li><div class="step-num">01</div><div class="step-text"><strong>GitHub Pages Hosting:</strong> Free lifetime static hosting with optional custom domain configuration.</div></li>
                 </ul>
-            </div>
-            
-            <div class="guide-footer">
-                <p>For questions or urgent support, chat via Zalo: <strong>0979.605.867</strong> (Bao Duy)</p>
             </div>
         </div>
     </div>
 
-
-
-    <!-- Mobile Bottom Navigation Dock -->
-    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-        <a href="#about-developer" class="mobile-nav-item active" data-target="about-developer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-            <span>About</span>
-        </a>
-        <a href="#delegation-gallery" class="mobile-nav-item" data-target="delegation-gallery">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            <span>Delegations</span>
-        </a>
-        <a href="#facebook-feed" class="mobile-nav-item" data-target="facebook-feed">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-            </svg>
-            <span>Facebook</span>
-        </a>
-        <a href="templates.html" class="mobile-nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 17 12 22 22 17"></polyline>
-                <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
-            <span>Projects</span>
-        </a>
-    </nav>
-
-    <!-- Custom JS -->
-    <script src="script.js?v=4.1"></script>
     <!-- High-Resolution Image Lightbox Modal -->
     <div id="image-lightbox-modal" class="image-lightbox-modal" aria-hidden="true">
         <div class="lightbox-backdrop"></div>
         <div class="lightbox-container">
             <button class="lightbox-close-btn" id="lightbox-close-btn" aria-label="Close Lightbox">&times;</button>
             <div class="lightbox-media-wrap">
-                <img id="lightbox-img" src="" alt="High-Resolution Delegation Photo">
+                <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="High-Resolution Delegation Photo">
             </div>
             <div class="lightbox-caption-bar">
                 <div class="lightbox-caption-text">
@@ -1381,10 +935,13 @@
                     <p class="lightbox-desc" id="lightbox-desc"></p>
                 </div>
                 <a id="lightbox-fb-link" href="#" target="_blank" rel="noopener noreferrer" class="lightbox-fb-btn">
-                    <span>View on Facebook ↗</span>
+                    <span>View Original Dispatch ↗</span>
                 </a>
             </div>
         </div>
     </div>
+
+    <!-- Custom JS -->
+    <script src="script.js?v=5.1"></script>
 </body>
 </html>

@@ -19,10 +19,37 @@
     <link rel="dns-prefetch" href="https://port-fl.github.io">
 
     <!-- Base Styles (Modals, Lightbox, Carousel & Animations) + Figma Portfolio Theme -->
-    <link rel="stylesheet" href="style.css?v=5.5">
-    <link rel="stylesheet" href="figma-portfolio.css?v=5.5">
+    <link rel="stylesheet" href="style.css?v=5.6">
+    <link rel="stylesheet" href="figma-portfolio.css?v=5.6">
 </head>
 <body class="tg-portfolio">
+    <!-- Subtle Editorial Film Grain Overlay -->
+    <div class="tg-film-grain" aria-hidden="true"></div>
+
+    <!-- Cinematic Diagonal Curtain Preloader (~0.85s) -->
+    <div class="tg-preloader" id="tg-preloader" aria-hidden="true">
+        <div class="tg-preloader-half tg-preloader-left"></div>
+        <div class="tg-preloader-half tg-preloader-right"></div>
+        <div class="tg-preloader-center">
+            <svg class="tg-preloader-logo" viewBox="0 0 60 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="draw-path" d="M18 4H46L56 25L46 46H18L6 25L18 4Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+                <path class="draw-path" d="M22 14H31C34.5 14 36.5 16 36.5 19C36.5 21.5 34.8 23.2 32.5 23.8C35.2 24.4 37.2 26.5 37.2 29.5C37.2 33 34.5 35.5 30.5 35.5H22V14Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+                <path class="draw-path" d="M22 24.2H31.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-path" d="M40.5 14.5H44.5C48.5 14.5 51 18.2 51 24.8C51 31.4 48.5 35 44.5 35H40.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <div class="tg-preloader-meta">
+                <span class="tg-preloader-brand">BAODI STUDIO</span>
+                <span class="tg-preloader-pct" id="tg-preloader-pct">00%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Contextual Magnetic Cursor Lens (Desktop Only) -->
+    <div class="tg-cursor-dot" id="tg-cursor-dot" aria-hidden="true"></div>
+    <div class="tg-cursor-lens" id="tg-cursor-lens" aria-hidden="true">
+        <span class="tg-cursor-label" id="tg-cursor-label"></span>
+    </div>
+
     <!-- Global Dynamic Top Scroll Progress Bar -->
     <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
 
@@ -75,6 +102,7 @@
              ================================================================= -->
         <section class="tg-hero" id="hero">
             <div class="tg-hero-diagonal-left" aria-hidden="true"></div>
+            <div class="tg-hero-diagonal-seam" aria-hidden="true"></div>
 
             <div class="tg-hero-container">
                 <!-- Left Concrete Gray Column -->
@@ -204,6 +232,26 @@
             </div>
         </section>
 
+        <!-- Editorial Infinite Marquee Strip -->
+        <div class="tg-marquee-strip" aria-hidden="true">
+            <div class="tg-marquee-track">
+                <div class="tg-marquee-group">
+                    <span>AI &amp; COMPUTER VISION</span><span class="m-sep">✦</span>
+                    <span>UNIVERSITY OF DANANG — SDC</span><span class="m-sep">✦</span>
+                    <span>FULL-STACK WEB ENGINEERING</span><span class="m-sep">✦</span>
+                    <span>PHILIPPINE DELEGATIONS 2026</span><span class="m-sep">✦</span>
+                    <span>PYTHON · REACT · NODE.JS · ARDUINO</span><span class="m-sep">✦</span>
+                </div>
+                <div class="tg-marquee-group" aria-hidden="true">
+                    <span>AI &amp; COMPUTER VISION</span><span class="m-sep">✦</span>
+                    <span>UNIVERSITY OF DANANG — SDC</span><span class="m-sep">✦</span>
+                    <span>FULL-STACK WEB ENGINEERING</span><span class="m-sep">✦</span>
+                    <span>PHILIPPINE DELEGATIONS 2026</span><span class="m-sep">✦</span>
+                    <span>PYTHON · REACT · NODE.JS · ARDUINO</span><span class="m-sep">✦</span>
+                </div>
+            </div>
+        </div>
+
         <!-- =================================================================
              3. ABOUT ME, SERVICES & SKILLS (Light Radial Canvas matching 1:44)
              ================================================================= -->
@@ -277,19 +325,19 @@
                     <div class="tg-skill-group">
                         <h3 class="tg-skill-group-title reveal-on-scroll">USING NOW:</h3>
                         <div class="tg-skill-grid">
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 0;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 0; --skill-glow: #E34F26;" data-tip="Semantic & responsive web markup · 2025 Cert">
                                 <div class="tg-skill-icon-box"><img src="assets/figma/skill-html5.svg" alt="HTML5"></div>
                                 <span class="tg-skill-label">HTML5</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 1;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 1; --skill-glow: #1572B6;" data-tip="Cross-browser UI layouts & motion · 2025 Cert">
                                 <div class="tg-skill-icon-box"><img src="assets/figma/skill-css3.svg" alt="CSS3"></div>
                                 <span class="tg-skill-label">CSS3</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 2;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 2; --skill-glow: #EAB308;" data-tip="Interactive front-end & real-time API clients">
                                 <div class="tg-skill-icon-box"><img src="assets/figma/skill-js.svg" alt="JavaScript"></div>
                                 <span class="tg-skill-label">JAVASCRIPT</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 3;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 3; --skill-glow: #3776AB;" data-tip="AI model training, dataset prep & backend · 2025 Cert">
                                 <div class="tg-skill-icon-box">
                                     <!-- Crisp Python Logo SVG -->
                                     <svg viewBox="0 0 110 110" width="90" height="90" xmlns="http://www.w3.org/2000/svg">
@@ -299,19 +347,19 @@
                                 </div>
                                 <span class="tg-skill-label">PYTHON</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 4;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 4; --skill-glow: #00D8FF;" data-tip="Component-driven web apps & dashboards">
                                 <div class="tg-skill-icon-box"><img src="assets/figma/skill-react.svg" alt="React"></div>
                                 <span class="tg-skill-label">REACT</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 5;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 5; --skill-glow: #539E43;" data-tip="Fast server-side APIs & Full-Stack Web services">
                                 <div class="tg-skill-icon-box"><img src="assets/figma/skill-node.svg" alt="Node.js"></div>
                                 <span class="tg-skill-label">NODEJS</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 6;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 6; --skill-glow: #F05032;" data-tip="Team code review, branching & CI delivery">
                                 <div class="tg-skill-icon-box"><img src="assets/figma/skill-git.png" alt="Git"></div>
                                 <span class="tg-skill-label">GIT</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 7;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 7; --skill-glow: #A259FF;" data-tip="UI/UX wireframes & pixel-accurate Figma-to-Code">
                                 <div class="tg-skill-icon-box"><img src="assets/figma/skill-figma.svg" alt="Figma"></div>
                                 <span class="tg-skill-label">FIGMA</span>
                             </div>
@@ -322,7 +370,7 @@
                     <div class="tg-skill-group">
                         <h3 class="tg-skill-group-title reveal-on-scroll">AI, API &amp; DATA:</h3>
                         <div class="tg-skill-grid">
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 0;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 0; --skill-glow: #38BDF8;" data-tip="Real-time image classification models trained at UD–SDC">
                                 <div class="tg-skill-icon-box">
                                     <!-- Crisp Computer Vision / AI Model Icon SVG -->
                                     <svg viewBox="0 0 96 96" width="88" height="88" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -334,7 +382,7 @@
                                 </div>
                                 <span class="tg-skill-label">AI / VISION</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 1;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 1; --skill-glow: #0EA5E9;" data-tip="Low-latency AI inference deployment into Web platforms">
                                 <div class="tg-skill-icon-box">
                                     <!-- Crisp Real-Time REST API Icon SVG -->
                                     <svg viewBox="0 0 96 96" width="88" height="88" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -346,11 +394,11 @@
                                 </div>
                                 <span class="tg-skill-label">REST API</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 2;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 2; --skill-glow: #00758F;" data-tip="Relational schema design & inference history storage">
                                 <div class="tg-skill-icon-box"><img src="assets/figma/skill-mysql.svg" alt="MySQL"></div>
                                 <span class="tg-skill-label">MySQL</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 3;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 3; --skill-glow: #10AA50;" data-tip="Flexible NoSQL document stores for web apps">
                                 <div class="tg-skill-icon-box"><img src="assets/figma/skill-mongo.svg" alt="MongoDB"></div>
                                 <span class="tg-skill-label">MONGODB</span>
                             </div>
@@ -361,7 +409,7 @@
                     <div class="tg-skill-group">
                         <h3 class="tg-skill-group-title reveal-on-scroll">OTHER SKILLS:</h3>
                         <div class="tg-skill-grid">
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 0;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 0; --skill-glow: #E76F00;" data-tip="Object-oriented software engineering · 2021 Cert">
                                 <div class="tg-skill-icon-box">
                                     <!-- Crisp Java Logo SVG -->
                                     <svg viewBox="0 0 96 96" width="88" height="88" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -376,11 +424,11 @@
                                 </div>
                                 <span class="tg-skill-label">JAVA</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 1;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 1; --skill-glow: #00599C;" data-tip="Algorithms, data structures & systems · 2021 Cert">
                                 <div class="tg-skill-icon-box"><img src="assets/figma/skill-cpp.png" alt="C++"></div>
                                 <span class="tg-skill-label">C++</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 2;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 2; --skill-glow: #00979D;" data-tip="IoT hardware prototypes with KOREATECH · 2025 Cert">
                                 <div class="tg-skill-icon-box">
                                     <!-- Crisp Arduino Infinity Teal SVG -->
                                     <svg viewBox="0 0 96 96" width="90" height="90" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -392,7 +440,7 @@
                                 </div>
                                 <span class="tg-skill-label">ARDUINO</span>
                             </div>
-                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 3;">
+                            <div class="tg-skill-item reveal-on-scroll" style="--stagger-index: 3; --skill-glow: #2563EB;" data-tip="Technical English, AI presentations & international mentoring">
                                 <div class="tg-skill-icon-box rounded-flag"><img src="assets/figma/skill-en.png" alt="English"></div>
                                 <span class="tg-skill-label">ENGLISH</span>
                             </div>
@@ -973,6 +1021,6 @@
     </div>
 
     <!-- Custom JS -->
-    <script src="script.js?v=5.5"></script>
+    <script src="script.js?v=5.6"></script>
 </body>
 </html>

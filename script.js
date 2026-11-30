@@ -2085,10 +2085,47 @@ function initFigmaRedesign() {
                 });
                 moveFilterIndicator(btn);
 
+                // FLIP Step 1 (First): Snapshot bounding rects of currently visible tiles
+                const firstRects = new Map();
+                projectTiles.forEach(tile => {
+                    if (!tile.classList.contains('is-hidden')) {
+                        firstRects.set(tile, tile.getBoundingClientRect());
+                    }
+                    tile.classList.remove('is-entering');
+                });
+
+                // Apply new filter visibility
+                const newlyShown = [];
                 projectTiles.forEach(tile => {
                     const category = tile.getAttribute('data-category');
                     const show = filter === 'all' || category === filter;
+                    const wasHidden = tile.classList.contains('is-hidden');
                     tile.classList.toggle('is-hidden', !show);
+                    if (show && wasHidden) {
+                        newlyShown.push(tile);
+                    }
+                });
+
+                // FLIP Step 2 & 3 (Last + Invert + Play): Smoothly glide surviving tiles
+                projectTiles.forEach(tile => {
+                    if (tile.classList.contains('is-hidden')) return;
+                    const first = firstRects.get(tile);
+                    if (first) {
+                        const last = tile.getBoundingClientRect();
+                        const dx = first.left - last.left;
+                        const dy = first.top - last.top;
+                        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+                            tile.style.transition = 'none';
+                            tile.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+                            tile.getBoundingClientRect(); // Force reflow
+                            tile.style.transition = 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)';
+                            tile.style.transform = 'translate3d(0, 0, 0)';
+                        }
+                    }
+                });
+
+                newlyShown.forEach(tile => {
+                    tile.classList.add('is-entering');
                 });
             });
         });
@@ -2191,6 +2228,130 @@ function initFigmaRedesign() {
                 }
             });
         });
+    }
+
+    // 8. Cinematic Diagonal Curtain Preloader (~0.85s fast sequence)
+    const preloader = document.getElementById('tg-preloader');
+    const preloaderPct = document.getElementById('tg-preloader-pct');
+    if (preloader) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) {
+            preloader.classList.add('is-done');
+        } else {
+            const start = performance.now();
+            const countDur = 520;
+            function tickLoader(now) {
+                const p = Math.min((now - start) / countDur, 1);
+                const val = Math.floor(p * 100);
+                if (preloaderPct) preloaderPct.textContent = `${String(val).padStart(2, '0')}%`;
+                if (p < 1) {
+                    requestAnimationFrame(tickLoader);
+                } else {
+                    setTimeout(() => {
+                        preloader.classList.add('is-splitting');
+                        setTimeout(() => preloader.classList.add('is-done'), 760);
+                    }, 80);
+                }
+            }
+            requestAnimationFrame(tickLoader);
+        }
+    }
+
+    // 9. Smart Contextual Magnetic Cursor Lens (Desktop Fine Pointer Only)
+    const cursorDot = document.getElementById('tg-cursor-dot');
+    const cursorLens = document.getElementById('tg-cursor-lens');
+    const cursorLabel = document.getElementById('tg-cursor-label');
+    if (cursorDot && cursorLens && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let mouseX = -100, mouseY = -100;
+        let lensX = -100, lensY = -100;
+        let isVisible = false;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!isVisible) {
+                isVisible = true;
+                lensX = mouseX;
+                lensY = mouseY;
+                cursorDot.classList.add('is-visible');
+                cursorLens.classList.add('is-visible');
+            }
+            cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+            const target = e.target;
+            const onProjectTile = target.closest && target.closest('.tg-project-tile');
+            const onInteractive = target.closest && target.closest('a, button, .tg-social-tile, .tg-skill-item, input, textarea');
+
+            if (onProjectTile && !target.closest('button, a')) {
+                cursorLens.classList.add('is-view');
+                cursorLens.classList.remove('is-hover');
+                if (cursorLabel) cursorLabel.textContent = 'VIEW';
+            } else if (onInteractive) {
+                cursorLens.classList.add('is-hover');
+                cursorLens.classList.remove('is-view');
+                if (cursorLabel) cursorLabel.textContent = '';
+            } else {
+                cursorLens.classList.remove('is-hover', 'is-view');
+                if (cursorLabel) cursorLabel.textContent = '';
+            }
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+            isVisible = false;
+            cursorDot.classList.remove('is-visible');
+            cursorLens.classList.remove('is-visible');
+        });
+
+        function animateCursorLens() {
+            if (isVisible) {
+                lensX += (mouseX - lensX) * 0.16;
+                lensY += (mouseY - lensY) * 0.16;
+                cursorLens.style.transform = `translate3d(${lensX.toFixed(1)}px, ${lensY.toFixed(1)}px, 0)`;
+            }
+            requestAnimationFrame(animateCursorLens);
+        }
+        requestAnimationFrame(animateCursorLens);
+    }
+
+    // 10. Scroll-Driven Parallax (Portfolio Mountain Banner & SDC Watermark)
+    const bannerImg = document.querySelector('.tg-portfolio-banner-img');
+    const bannerSection = document.querySelector('.tg-portfolio-banner');
+    const sdcWatermark = document.querySelector('.tg-feature-watermark');
+    const featureBand = document.querySelector('.tg-feature-band');
+
+    if ((bannerImg && bannerSection) || (sdcWatermark && featureBand)) {
+        let pTicking = false;
+        function updateScrollParallax() {
+            const vh = window.innerHeight || 800;
+
+            if (bannerImg && bannerSection) {
+                const rect = bannerSection.getBoundingClientRect();
+                if (rect.bottom > -50 && rect.top < vh + 50) {
+                    const progress = (rect.top + rect.height * 0.5) / vh - 0.5;
+                    const offsetY = Math.max(-42, Math.min(42, progress * -55));
+                    bannerImg.style.transform = `scale(1.18) translate3d(0, ${offsetY.toFixed(1)}px, 0)`;
+                }
+            }
+
+            if (sdcWatermark && featureBand) {
+                const rect = featureBand.getBoundingClientRect();
+                if (rect.bottom > -50 && rect.top < vh + 50) {
+                    const progress = (rect.top / vh) - 0.5;
+                    const deg = 23.9 + progress * -8;
+                    sdcWatermark.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+                }
+            }
+
+            pTicking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!pTicking) {
+                pTicking = true;
+                requestAnimationFrame(updateScrollParallax);
+            }
+        }, { passive: true });
+        updateScrollParallax();
     }
 }
 

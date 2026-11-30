@@ -2149,6 +2149,49 @@ function initFigmaRedesign() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
+
+    // 7. 3-Plane Subtle Editorial Mouse Parallax on Desktop Hero
+    const heroSection = document.getElementById('hero');
+    const heroStage = document.getElementById('tg-hero-stage');
+    if (heroSection && heroStage && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const parallaxLayers = heroStage.querySelectorAll('[data-parallax]');
+        let rafPending = false;
+        let normX = 0;
+        let normY = 0;
+
+        heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+            if (!rafPending) {
+                rafPending = true;
+                requestAnimationFrame(() => {
+                    parallaxLayers.forEach(layer => {
+                        const depth = parseFloat(layer.getAttribute('data-parallax')) || 0;
+                        const tx = normX * depth;
+                        const ty = normY * depth * 0.55;
+                        if (layer.classList.contains('tg-hero-bg-type')) {
+                            layer.style.transform = `translate3d(calc(-48% + ${tx.toFixed(1)}px), ${ty.toFixed(1)}px, 0)`;
+                        } else {
+                            layer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+                        }
+                    });
+                    rafPending = false;
+                });
+            }
+        }, { passive: true });
+
+        heroSection.addEventListener('mouseleave', () => {
+            parallaxLayers.forEach(layer => {
+                if (layer.classList.contains('tg-hero-bg-type')) {
+                    layer.style.transform = 'translateX(-48%)';
+                } else {
+                    layer.style.transform = 'translate3d(0, 0, 0)';
+                }
+            });
+        });
+    }
 }
 
 

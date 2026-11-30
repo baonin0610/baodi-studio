@@ -433,7 +433,7 @@ body.tg-portfolio .click-energy-wave {
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
 }
 
-/* Right Black Side: Full-Body/Waist-Up Crisp Cutout Standing Flush to Bottom (Matching Figma 1:3) */
+/* Right Black Side: Editorial Studio Stage with 3-Plane Depth (Figma 1:3 Enhanced) */
 .tg-hero-right {
     display: flex;
     flex-direction: column;
@@ -444,28 +444,117 @@ body.tg-portfolio .click-energy-wave {
     align-self: stretch;
 }
 
+/* Plane 1: Studio Backdrop (Overhead Spotlight + Fine Grid + Giant Outlined Typography) */
+.tg-hero-studio-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+}
+
+.tg-hero-studio-light {
+    position: absolute;
+    top: -12%;
+    left: 52%;
+    transform: translateX(-50%);
+    width: 115%;
+    height: 110%;
+    background:
+        radial-gradient(ellipse 46% 52% at 50% 42%, rgba(255, 255, 255, 0.14) 0%, rgba(180, 212, 255, 0.05) 38%, transparent 72%),
+        radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.06) 0%, transparent 55%);
+    filter: blur(18px);
+}
+
+.tg-hero-studio-grid {
+    position: absolute;
+    inset: 6% -6% 0 4%;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 54% 52%, #000 10%, transparent 78%);
+    mask-image: radial-gradient(ellipse 70% 65% at 54% 52%, #000 10%, transparent 78%);
+}
+
+.tg-hero-bg-type {
+    position: absolute;
+    top: 23%;
+    left: 50%;
+    transform: translateX(-48%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.88;
+    user-select: none;
+    will-change: transform;
+    transition: transform 0.25s ease-out;
+}
+
+.tg-hero-bg-type span {
+    font-family: var(--font-montserrat);
+    font-weight: 800;
+    font-size: clamp(5.8rem, 11.2vw, 11.8rem);
+    letter-spacing: 0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.13);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tg-hero-bg-type span.outline-solid {
+    color: rgba(255, 255, 255, 0.035);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
+}
+
+.tg-hero-coords {
+    position: absolute;
+    top: 4.5%;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-montserrat);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+    z-index: 3;
+}
+
+.tg-hero-coords .coord-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Plane 2: Razor-Sharp Waist-Up Studio Cutout Standing Flush to Bottom */
 .tg-portrait-stage {
     position: relative;
-    width: clamp(420px, 43vw, 620px);
+    z-index: 2;
+    width: clamp(410px, 41vw, 595px);
     display: flex;
     align-items: flex-end;
     justify-content: center;
     opacity: 0;
     transform: translateY(28px);
-    animation: tgPortraitEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    animation: tgPortraitEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+    will-change: transform;
 }
 
 .tg-portrait-stage::before {
     content: '';
     position: absolute;
-    width: 72%;
-    height: 68%;
-    bottom: 12%;
+    width: 76%;
+    height: 70%;
+    bottom: 10%;
     left: 50%;
     transform: translateX(-50%);
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 48%, transparent 72%);
-    filter: blur(42px);
+    background: radial-gradient(circle, rgba(205, 226, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 42%, transparent 72%);
+    filter: blur(44px);
     z-index: 0;
     pointer-events: none;
 }
@@ -493,38 +582,140 @@ body.tg-portfolio .click-energy-wave {
 
 .tg-portrait-frame img {
     width: 100%;
-    max-height: calc(100vh - 82px);
+    max-height: calc(100vh - 88px);
     height: auto;
     display: block;
     object-fit: contain;
     object-position: bottom center;
-    filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.07));
+    filter: contrast(1.04) drop-shadow(0 0 32px rgba(180, 210, 255, 0.12)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.85));
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     transform-origin: bottom center;
 }
 
 .tg-portrait-stage:hover .tg-portrait-frame img {
-    transform: scale(1.02);
+    transform: scale(1.018);
 }
 
-.tg-portrait-caption {
+/* Plane 3: Minimalist Monochrome Frosted Glass Spec Cards */
+.tg-hero-float-card {
     position: absolute;
-    bottom: 20px;
-    right: 0;
-    font-family: var(--font-opensans);
-    font-size: 11.5px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.85);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    background: rgba(0, 0, 0, 0.62);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 0.45rem 0.9rem;
-    border-radius: 999px;
     z-index: 4;
+    background: rgba(16, 16, 16, 0.74);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: var(--tg-white);
+    will-change: transform;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease-out;
+}
+
+.tg-hero-float-card:hover {
+    border-color: rgba(255, 255, 255, 0.38);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 24px rgba(255, 255, 255, 0.08);
+}
+
+.tg-float-status {
+    top: 29%;
+    right: -3.5%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.15rem;
+    animation: tgFloatCardA 5.8s ease-in-out infinite;
+}
+
+.tg-live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.75);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.tg-live-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1.5px solid #22c55e;
+    animation: radarWaveExpand 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.tg-float-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.tg-float-kicker {
+    font-family: var(--font-montserrat);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.tg-float-value {
+    font-family: var(--font-montserrat);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #ffffff;
     white-space: nowrap;
+}
+
+.tg-float-metrics {
+    bottom: 8%;
+    left: 2%;
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    padding: 0.85rem 1.3rem;
+    animation: tgFloatCardB 6.4s ease-in-out infinite;
+}
+
+.tg-metric-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+}
+
+.tg-metric-num {
+    font-family: var(--font-montserrat);
+    font-weight: 800;
+    font-size: 21px;
+    line-height: 1;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+.tg-metric-lbl {
+    font-family: var(--font-montserrat);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.tg-metric-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+@keyframes tgFloatCardA {
+    0%, 100% { margin-top: 0px; }
+    50% { margin-top: -7px; }
+}
+
+@keyframes tgFloatCardB {
+    0%, 100% { margin-bottom: 0px; }
+    50% { margin-bottom: 7px; }
 }
 
 .tg-mobile-hero-overlay {
@@ -1474,8 +1665,16 @@ body.tg-portfolio .click-energy-wave {
     .tg-portrait-frame img {
         max-height: calc(92vh - 72px);
     }
-    .tg-portrait-caption {
+    .tg-portrait-caption,
+    .tg-hero-float-card,
+    .tg-hero-coords {
         display: none;
+    }
+    .tg-hero-bg-type {
+        top: 10%;
+    }
+    .tg-hero-bg-type span {
+        font-size: 4.5rem;
     }
 
     .tg-mobile-hero-overlay {

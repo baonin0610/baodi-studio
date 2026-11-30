@@ -19,8 +19,8 @@
     <link rel="dns-prefetch" href="https://port-fl.github.io">
 
     <!-- Base Styles (Modals, Lightbox, Carousel & Animations) + Figma Portfolio Theme -->
-    <link rel="stylesheet" href="style.css?v=5.1">
-    <link rel="stylesheet" href="figma-portfolio.css?v=5.1">
+    <link rel="stylesheet" href="style.css?v=5.2">
+    <link rel="stylesheet" href="figma-portfolio.css?v=5.2">
 </head>
 <body class="tg-portfolio">
     <!-- Global Dynamic Top Scroll Progress Bar -->
@@ -112,12 +112,11 @@
                     </div>
                 </div>
 
-                <!-- Right Black Side: Portrait Stage -->
+                <!-- Right Black Side: Cutout Portrait Stage (Figma 1:3) -->
                 <div class="tg-hero-right">
                     <div class="tg-portrait-stage">
-                        <div class="tg-portrait-ring" aria-hidden="true"></div>
                         <div class="tg-portrait-frame">
-                            <img src="assets/baoduy_avatar.png" alt="Nguyen Le Bao Duy — AI Engineer & Founder of BaoDi Studio" loading="eager">
+                            <img src="assets/baoduy_cutout.png" alt="Nguyen Le Bao Duy — AI Engineer & Founder of BaoDi Studio" loading="eager">
                         </div>
                     </div>
                     <p class="tg-portrait-caption">AI Engineer · University of Danang (SDC) · Da Nang, Vietnam</p>
@@ -346,21 +345,21 @@
                 </div>
             </div>
 
-            <!-- Interactive Filter Bar (ALL / DELEGATIONS / TEMPLATES) -->
+            <!-- Interactive Filter Bar (Delegation Focus) -->
             <div class="tg-filter-bar-wrap">
-                <div class="tg-filter-bar" id="tg-filter-bar" role="tablist" aria-label="Filter Portfolio Items">
+                <div class="tg-filter-bar" id="tg-filter-bar" role="tablist" aria-label="Filter Delegation Archives">
                     <button type="button" class="tg-filter-btn active" data-filter="all" role="tab" aria-selected="true">ALL</button>
-                    <button type="button" class="tg-filter-btn" data-filter="delegations" role="tab" aria-selected="false">DELEGATIONS</button>
-                    <button type="button" class="tg-filter-btn" data-filter="templates" role="tab" aria-selected="false">TEMPLATES</button>
+                    <button type="button" class="tg-filter-btn" data-filter="summits" role="tab" aria-selected="false">SUMMITS &amp; MOU</button>
+                    <button type="button" class="tg-filter-btn" data-filter="keynotes" role="tab" aria-selected="false">KEYNOTES</button>
                     <div class="tg-filter-indicator" id="tg-filter-indicator"></div>
                 </div>
             </div>
 
-            <!-- Full-Bleed 3-Column Dark Project & Delegation Grid (matching Figma 1:902) -->
+            <!-- Full-Bleed 3x2 Dark Delegation Gallery Grid (matching Figma 1:902) -->
             <div class="tg-projects-grid" id="tg-projects-grid">
                 <!-- Tile 1: SLSU Bilateral Session -->
-                <article class="tg-project-tile" data-category="delegations">
-                    <img src="assets/hero_bg_1_slsu.jpg" alt="Southern Leyte State University Delegation" loading="lazy">
+                <article class="tg-project-tile" data-category="summits">
+                    <img src="assets/hero_bg_1_slsu.jpg" alt="Southern Leyte State University Delegation">
                     <div class="tg-project-overlay">
                         <span class="tg-project-tag">ud-sdc delegation • sogod</span>
                         <h3 class="tg-project-title">SLSU Summit.</h3>
@@ -370,29 +369,15 @@
                                 data-img="assets/hero_bg_1_slsu.jpg"
                                 data-title="Southern Leyte State University (SLSU)"
                                 data-desc="Official strategic engagement, curriculum alignment, and student mobility certification ceremony between SLSU leadership and UD-SDC."
-                                data-fb-url="https://www.facebook.com/100084703295303/posts/1068173542682746/">DEMO</button>
+                                data-fb-url="https://www.facebook.com/100084703295303/posts/1068173542682746/">VIEW</button>
                             <a href="https://southernleytestateu.edu.ph/index.php/en/menu-page-home/4450-slsu-advances-international-partnerships-in-academic-research-innovation-publication-and-extension-programs" target="_blank" rel="noopener noreferrer" class="tg-bar-btn light">MORE</a>
                         </div>
                     </div>
                 </article>
 
-                <!-- Tile 2 (Featured Center Showcase like eatsome.): BaoDi Architect Studio -->
-                <article class="tg-project-tile is-featured" data-category="templates">
-                    <img src="assets/preview_architect.jpg" alt="BaoDi Architect Portfolio Template" loading="lazy">
-                    <div class="tg-project-overlay">
-                        <span class="tg-project-tag">coded, designed • studio</span>
-                        <h3 class="tg-project-title">architect.</h3>
-                        <p class="tg-project-desc">Minimalist architectural portfolio system built for BaoDi Design Factory &amp; creative directors.</p>
-                        <div class="tg-project-actions">
-                            <a href="templates/architect/index.html" class="tg-bar-btn light tg-demo-launch" data-title="Architect Minimalist Studio">DEMO</a>
-                            <a href="templates.html" class="tg-bar-btn light">MORE</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Tile 3: VSU Historic MOU -->
-                <article class="tg-project-tile" data-category="delegations">
-                    <img src="assets/hero_bg_4_vsu.jpg" alt="Visayas State University MOU Signing Ceremony" loading="lazy">
+                <!-- Tile 2 (Featured Center Highlight like Figma): VSU Historic MOU -->
+                <article class="tg-project-tile is-featured" data-category="summits">
+                    <img src="assets/hero_bg_4_vsu.jpg" alt="Visayas State University MOU Signing Ceremony">
                     <div class="tg-project-overlay">
                         <span class="tg-project-tag">ud-sdc mou • baybay city</span>
                         <h3 class="tg-project-title">VSU Accord.</h3>
@@ -402,29 +387,15 @@
                                 data-img="assets/hero_bg_4_vsu.jpg"
                                 data-title="Visayas State University (VSU) — Strategic MOU"
                                 data-desc="Formal Memorandum of Understanding signing ceremony bridging Vietnamese and Philippine software engineering programs."
-                                data-fb-url="https://www.facebook.com/visayasstateu/posts/1536431978525794/">DEMO</button>
+                                data-fb-url="https://www.facebook.com/visayasstateu/posts/1536431978525794/">VIEW</button>
                             <a href="https://www.facebook.com/visayasstateu/posts/1536431978525794/" target="_blank" rel="noopener noreferrer" class="tg-bar-btn light">MORE</a>
                         </div>
                     </div>
                 </article>
 
-                <!-- Tile 4: Motion Interactive Template -->
-                <article class="tg-project-tile" data-category="templates">
-                    <img src="assets/preview_motion.jpg" alt="Motion Kinetic Web Demo" loading="lazy">
-                    <div class="tg-project-overlay">
-                        <span class="tg-project-tag">coded, animated • webgl/css</span>
-                        <h3 class="tg-project-title">motion lab.</h3>
-                        <p class="tg-project-desc">High-frame-rate kinetic typography and visual storytelling template from the 11-demo hub.</p>
-                        <div class="tg-project-actions">
-                            <a href="templates/motion/index.html" class="tg-bar-btn light tg-demo-launch" data-title="Motion Kinetic Lab">DEMO</a>
-                            <a href="templates.html" class="tg-bar-btn light">MORE</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Tile 5: LNU Global Horizons 2026 -->
-                <article class="tg-project-tile" data-category="delegations">
-                    <img src="assets/hero_bg_2_lnu.jpg" alt="Leyte Normal University Global Horizons 2026" loading="lazy">
+                <!-- Tile 3: LNU Global Horizons 2026 -->
+                <article class="tg-project-tile" data-category="keynotes">
+                    <img src="assets/hero_bg_2_lnu.jpg" alt="Leyte Normal University Global Horizons 2026">
                     <div class="tg-project-overlay">
                         <span class="tg-project-tag">symposium • tacloban</span>
                         <h3 class="tg-project-title">LNU Horizons.</h3>
@@ -434,15 +405,15 @@
                                 data-img="assets/hero_bg_2_lnu.jpg"
                                 data-title="Leyte Normal University (LNU) — Global Horizons 2026"
                                 data-desc="International academic exchange featuring Dr. Nguyen Ha Huy Cuong and Mr. Nguyen Le Bao Duy."
-                                data-fb-url="https://www.facebook.com/digits.org/posts/122140546875004529/">DEMO</button>
+                                data-fb-url="https://www.facebook.com/digits.org/posts/122140546875004529/">VIEW</button>
                             <a href="https://www.facebook.com/digits.org/posts/122140546875004529/" target="_blank" rel="noopener noreferrer" class="tg-bar-btn light">MORE</a>
                         </div>
                     </div>
                 </article>
 
-                <!-- Tile 6: BiPSU Keynote / Developer Hub -->
-                <article class="tg-project-tile" data-category="delegations">
-                    <img src="assets/hero_bg_3_bipsu.jpg" alt="Biliran Province State University Technology Lecture" loading="lazy">
+                <!-- Tile 4: BiPSU Keynote -->
+                <article class="tg-project-tile" data-category="keynotes">
+                    <img src="assets/hero_bg_3_bipsu.jpg" alt="Biliran Province State University Technology Lecture">
                     <div class="tg-project-overlay">
                         <span class="tg-project-tag">keynote • naval, biliran</span>
                         <h3 class="tg-project-title">BiPSU Tech.</h3>
@@ -452,43 +423,33 @@
                                 data-img="assets/hero_bg_3_bipsu.jpg"
                                 data-title="Biliran Province State University (BiPSU)"
                                 data-desc="Keynote session at BiPSU School of Technology & Computer Studies on AI & modern web systems."
-                                data-fb-url="https://www.facebook.com/bipsustcs/posts/1642928150963929/">DEMO</button>
+                                data-fb-url="https://www.facebook.com/bipsustcs/posts/1642928150963929/">VIEW</button>
                             <a href="https://www.facebook.com/bipsustcs/posts/1642928150963929/" target="_blank" rel="noopener noreferrer" class="tg-bar-btn light">MORE</a>
                         </div>
                     </div>
                 </article>
 
-                <!-- Tile 7 (Shown on Templates or All if expanded): Developer Terminal -->
-                <article class="tg-project-tile" data-category="templates">
-                    <img src="assets/preview_developer.jpg" alt="Developer Terminal Portfolio Demo" loading="lazy">
+                <!-- Tile 5: Western Leyte College (WLC) Ormoc -->
+                <article class="tg-project-tile" data-category="keynotes">
+                    <img src="assets/fb_wlc_ormoc.jpg" alt="Western Leyte College Ormoc City Delegation">
                     <div class="tg-project-overlay">
-                        <span class="tg-project-tag">coded, designed • dark ui</span>
-                        <h3 class="tg-project-title">dev core.</h3>
-                        <p class="tg-project-desc">High-contrast developer portfolio layout engineered for software &amp; AI specialists.</p>
+                        <span class="tg-project-tag">campus delegation • ormoc city</span>
+                        <h3 class="tg-project-title">WLC Ormoc.</h3>
+                        <p class="tg-project-desc">ICT &amp; Engineering academic dialogue with Western Leyte College faculty and immersion students.</p>
                         <div class="tg-project-actions">
-                            <a href="templates/developer/index.html" class="tg-bar-btn light tg-demo-launch" data-title="Developer Core Template">DEMO</a>
-                            <a href="templates.html" class="tg-bar-btn light">MORE</a>
+                            <button type="button" class="tg-bar-btn light tg-lightbox-trigger"
+                                data-img="assets/fb_wlc_ormoc.jpg"
+                                data-title="Western Leyte College (WLC) — Ormoc City Delegation"
+                                data-desc="Expanding opportunities beyond borders with UD–SDC leaders and the pioneer international immersion batch."
+                                data-fb-url="https://www.facebook.com/100084703295303/posts/1068173542682746/">VIEW</button>
+                            <a href="https://www.facebook.com/100084703295303/posts/1068173542682746/" target="_blank" rel="noopener noreferrer" class="tg-bar-btn light">MORE</a>
                         </div>
                     </div>
                 </article>
 
-                <!-- Tile 8: Director Creative Showcase -->
-                <article class="tg-project-tile" data-category="templates">
-                    <img src="assets/preview_director.jpg" alt="Creative Director Showcase Demo" loading="lazy">
-                    <div class="tg-project-overlay">
-                        <span class="tg-project-tag">designed, curated • editorial</span>
-                        <h3 class="tg-project-title">director.</h3>
-                        <p class="tg-project-desc">Cinematic full-bleed showcase template crafted for visual directors and studios.</p>
-                        <div class="tg-project-actions">
-                            <a href="templates/director/index.html" class="tg-bar-btn light tg-demo-launch" data-title="Creative Director Showcase">DEMO</a>
-                            <a href="templates.html" class="tg-bar-btn light">MORE</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Tile 9: SLSU Executive Boardroom -->
-                <article class="tg-project-tile" data-category="delegations">
-                    <img src="assets/hero_bg_5_boardroom.jpg" alt="SLSU Executive Boardroom Session" loading="lazy">
+                <!-- Tile 6: SLSU Executive Boardroom -->
+                <article class="tg-project-tile" data-category="summits">
+                    <img src="assets/hero_bg_5_boardroom.jpg" alt="SLSU Executive Boardroom Session">
                     <div class="tg-project-overlay">
                         <span class="tg-project-tag">executive summit • slsu</span>
                         <h3 class="tg-project-title">Boardroom.</h3>
@@ -498,7 +459,7 @@
                                 data-img="assets/hero_bg_5_boardroom.jpg"
                                 data-title="SLSU Executive Boardroom Strategic Session"
                                 data-desc="Executive dialogue with SLSU vice presidents and deans on collaborative AI & software innovation."
-                                data-fb-url="https://www.facebook.com/100084703295303/posts/1068173542682746/">DEMO</button>
+                                data-fb-url="https://www.facebook.com/100084703295303/posts/1068173542682746/">VIEW</button>
                             <a href="#facebook-feed" class="tg-bar-btn light">MORE</a>
                         </div>
                     </div>
@@ -942,6 +903,6 @@
     </div>
 
     <!-- Custom JS -->
-    <script src="script.js?v=5.1"></script>
+    <script src="script.js?v=5.2"></script>
 </body>
 </html>

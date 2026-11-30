@@ -431,94 +431,88 @@ body.tg-portfolio .click-energy-wave {
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
 }
 
-/* Right Black Side: Studio Portrait + Subtle Animated Aura */
+/* Right Black Side: Cutout Portrait Emerging Directly on #000000 (Matching Figma 1:3) */
 .tg-hero-right {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     position: relative;
-    padding-left: 3rem;
+    padding-left: 2.5rem;
+    align-self: stretch;
 }
 
 .tg-portrait-stage {
     position: relative;
-    width: clamp(290px, 28vw, 430px);
-    aspect-ratio: 1 / 1;
+    width: clamp(360px, 38vw, 560px);
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     opacity: 0;
-    transform: scale(0.92) translateY(24px);
-    animation: tgPortraitEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+    transform: translateY(34px) scale(0.96);
+    animation: tgPortraitEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+.tg-portrait-stage::before {
+    content: '';
+    position: absolute;
+    width: 78%;
+    height: 78%;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 72%);
+    filter: blur(36px);
+    z-index: 0;
+    pointer-events: none;
 }
 
 @keyframes tgPortraitEntrance {
     to {
         opacity: 1;
-        transform: scale(1) translateY(0);
+        transform: translateY(0) scale(1);
     }
 }
 
-.tg-portrait-ring {
-    position: absolute;
-    inset: -16px;
-    border-radius: 50%;
-    border: 1px dashed rgba(255, 255, 255, 0.28);
-    animation: tgRotateSlow 26s linear infinite;
-    pointer-events: none;
-}
-
-.tg-portrait-ring::before {
-    content: '';
-    position: absolute;
-    top: -4px;
-    left: 50%;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #ffffff;
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
-}
-
-@keyframes tgRotateSlow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
 .tg-portrait-frame {
+    position: relative;
+    z-index: 2;
     width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 4px solid rgba(255, 255, 255, 0.88);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 50px rgba(255, 255, 255, 0.08);
-    background-color: #111;
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-    animation: tgLevitate 6s ease-in-out infinite;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    animation: tgLevitate 6.5s ease-in-out infinite;
 }
 
 @keyframes tgLevitate {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-9px); }
 }
 
 .tg-portrait-frame img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    transform: scale(1.1); /* Crops out raw square corner triangles cleanly */
+    height: auto;
     display: block;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    object-fit: contain;
+    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.09));
+    -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 66%, rgba(0, 0, 0, 0.72) 81%, transparent 97%);
+    mask-image: linear-gradient(to bottom, #000000 0%, #000000 66%, rgba(0, 0, 0, 0.72) 81%, transparent 97%);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
 }
 
 .tg-portrait-stage:hover .tg-portrait-frame img {
-    transform: scale(1.14);
+    transform: scale(1.03);
+    filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.16));
 }
 
 .tg-portrait-caption {
-    margin-top: 1.5rem;
+    margin-top: 0.35rem;
     font-family: var(--font-opensans);
     font-size: 13px;
     font-weight: 600;
@@ -527,6 +521,8 @@ body.tg-portfolio .click-energy-wave {
     text-transform: uppercase;
     text-align: center;
     opacity: 1;
+    position: relative;
+    z-index: 3;
 }
 
 .tg-mobile-hero-overlay {
@@ -1465,12 +1461,12 @@ body.tg-portfolio .click-energy-wave {
     }
     .tg-hero-right {
         padding-left: 0;
-        justify-content: flex-start;
-        padding-top: 1.5rem;
-        padding-bottom: 12rem;
+        justify-content: flex-end;
+        padding-top: 2rem;
+        padding-bottom: 10rem;
     }
     .tg-portrait-stage {
-        width: min(310px, 76vw);
+        width: min(370px, 94vw);
     }
     .tg-portrait-caption {
         display: none;
